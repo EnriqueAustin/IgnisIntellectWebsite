@@ -12,7 +12,7 @@
   --color-background-light: #f5f7f8;
   --color-background-dark: #0f1923;
 
-  --font-display: Inter, sans-serif;
+  --font-display: var(--font-inter), sans-serif;
   --font-sans: var(--font-inter), sans-serif;
   --font-heading: var(--font-poppins), sans-serif;
 
@@ -68,9 +68,35 @@
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
 
+/* Entrance animation (replaces framer-motion for the hero) */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-ping {
+    animation: none;
+  }
+}
+
 @layer base {
   body {
     @apply font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-orange);
+    outline-offset: 2px;
   }
 
   ::selection {

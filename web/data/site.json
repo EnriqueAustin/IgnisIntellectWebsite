@@ -1,267 +1,116 @@
 {
   "site_metadata": {
-    "title": "Ignis Intellect - Web Dev & AI Agency Cape Town",
-    "description": "Ignite Your Digital Future with Intelligent Web & AI Solutions. Cape Town's premier agency for custom web development and AI integrations.",
+    "title": "Ignis Intellect | Websites & AI Automation, West Coast & Cape Winelands",
+    "description": "Fast websites and WhatsApp AI assistants for South African hospitality, trade and service businesses. Based in Vredenburg and Paarl, serving Cape Town and beyond. Websites from R800/month.",
     "url": "https://ignisintellect.com",
-    "language": "en",
-    "theme": {
-      "primary": "#001F3F",
-      "accent": "#FF4500",
-      "secondary": "#F5F5F5",
-      "background": "#FFFFFF",
-      "text": "#333333"
-    }
+    "language": "en-ZA"
   },
   "navigation": [
-    {
-      "label": "Home",
-      "path": "/"
-    },
-    {
-      "label": "About",
-      "path": "/about"
-    },
-    {
-      "label": "Services",
-      "path": "/services"
-    },
-    {
-      "label": "Portfolio",
-      "path": "/portfolio"
-    },
-    {
-      "label": "Contact",
-      "path": "/contact"
-    }
+    { "label": "Home", "path": "/" },
+    { "label": "About", "path": "/about" },
+    { "label": "Services", "path": "/services" },
+    { "label": "Portfolio", "path": "/portfolio" },
+    { "label": "Contact", "path": "/contact" }
   ],
-  "pages": {
-    "home": {
-      "hero": {
-        "tagline": "Ignite Your Digital Future with Intelligent Web & AI Solutions",
-        "subtext": "Cape Town's premier agency for custom web development, AI integrations, and scalable apps.",
-        "cta_primary": {
-          "text": "Get Free Consultation",
-          "link": "/contact"
-        },
-        "cta_secondary": {
-          "text": "View Portfolio",
-          "link": "/portfolio"
-        }
+  "testimonials": [],
+  "portfolio": {
+    "projects": [
+      {
+        "id": "wfh-plumbing",
+        "title": "WFH Plumbing",
+        "type": "client",
+        "category": "Web Development",
+        "tags": ["Trades", "Booking System"],
+        "description": "Website and online booking for a working plumbing business, built to turn local searches into booked call-outs.",
+        "alt": "WFH Plumbing website homepage",
+        "image": "/images/Projects/wfhplumbing.webp",
+        "link": "https://wfhplumbing.co.za/",
+        "featured": true,
+        "tech": [
+          { "name": "Web", "icon": "language" },
+          { "name": "Bookings", "icon": "event_available" }
+        ]
       },
-      "services_overview": [
-        {
-          "title": "Web Development",
-          "description": "Custom Apps, E-Commerce & CMS.",
-          "icon": "code"
-        },
-        {
-          "title": "AI Automation",
-          "description": "Chatbots, Agents & Workflows.",
-          "icon": "psychology"
-        },
-        {
-          "title": "AI Audits",
-          "description": "Readiness & Process Assessments.",
-          "icon": "fact_check"
-        },
-        {
-          "title": "Consulting",
-          "description": "Strategy, Education & Adoption.",
-          "icon": "school"
-        }
-      ],
-      "stats": [
-        {
-          "label": "Years Experience",
-          "value": "5+"
-        },
-        {
-          "label": "Projects Delivered",
-          "value": "15+"
-        },
-        {
-          "label": "Efficiency Boost",
-          "value": "AI-Enhanced"
-        }
-      ],
-      "testimonials": [
-        {
-          "quote": "Ignis transformed our site with AI chatbots!",
-          "author": "Local Startup CEO",
-          "rating": 5
-        }
-      ]
-    },
-    "about": {
-      "story": "Founded in Cape Town, we blend fiery innovation with intellectual AI expertise...",
-      "values": [
-        "Innovation",
-        "Client-Focus",
-        "Scalability",
-        "Ethical AI"
-      ],
-      "team": [
-        {
-          "name": "Enrique Austin",
-          "role": "Founder & AI Lead",
-          "image": "placeholder-enrique.jpg"
-        }
-      ]
-    },
-    "services": {
-      "list": [
-        {
-          "title": "Web Development",
-          "details": [
-            "Custom Web Applications",
-            "E-Commerce Platforms",
-            "CMS Solutions (WordPress/Headless)",
-            "Responsive & SEO-Friendly Sites"
-          ]
-        },
-        {
-          "title": "AI Automation & Solutions",
-          "details": [
-            "Intelligent Chatbots & AI Agents",
-            "Workflow Automation",
-            "System Integrations (CRM, WhatsApp)",
-            "Custom AI Setups (OpenClaw)"
-          ]
-        },
-        {
-          "title": "Design & Creative",
-          "details": [
-            "UI/UX Design",
-            "User-Centered Interfaces"
-          ]
-        },
-        {
-          "title": "Consulting & Education",
-          "details": [
-            "AI Strategy & Roadmapping",
-            "AI Adoption Consulting",
-            "AI Education & Training"
-          ]
-        },
-        {
-          "title": "Audits & Assessments",
-          "details": [
-            "AI Readiness Audits",
-            "Business Process Evaluation",
-            "SEO & Digital Performance Audits"
-          ]
-        },
-        {
-          "title": "Support & Maintenance",
-          "details": [
-            "Website Maintenance & Updates",
-            "Ongoing AI Monitoring",
-            "Performance Optimization"
-          ]
-        }
-      ]
-    },
-    "portfolio": {
-      "categories": [
-        "All",
-        "Web Development",
-        "AI Solutions",
-        "Mobile Apps"
-      ],
-      "projects": [
-        {
-          "id": "ignis-lead-gen",
-          "title": "Ignis Lead Gen & Sales Tool",
-          "category": "AI Solutions",
-          "tags": ["AI + Lead Gen"],
-          "description": "Custom AI-powered lead generation and sales tool.",
-          "alt": "Ignis Lead Gen & Sales Tool",
-          "image": "/images/Projects/ignisleadgen.png",
-          "link": "/portfolio",
-          "tech": [
-            { "name": "AI", "icon": "psychology" },
-            { "name": "Automation", "icon": "smart_toy" }
-          ]
-        },
-        {
-          "id": "boutique-lagoon",
-          "title": "Boutique Lagoon Escape",
-          "category": "Web Development",
-          "tags": ["Hospitality"],
-          "description": "A beautiful website for a boutique lagoon escape guest house.",
-          "alt": "Boutique Lagoon Escape website",
-          "image": "/images/Projects/BoutiqueLagoonEscape.png",
-          "link": "https://ignisdemoglenfinnanguesthouse.netlify.app/",
-          "tech": [
-            { "name": "Web", "icon": "language" },
-            { "name": "Design", "icon": "palette" }
-          ]
-        },
-        {
-          "id": "sea-views",
-          "title": "Breathtaking Sea Views",
-          "category": "Web Development",
-          "tags": ["Hospitality"],
-          "description": "Stunning website for sea view villas.",
-          "alt": "Breathtaking Sea Views website",
-          "image": "/images/Projects/BreathtakingSeaViews.png",
-          "link": "https://demoignisdesantavillas.netlify.app/",
-          "tech": [
-            { "name": "Web", "icon": "language" },
-            { "name": "Design", "icon": "palette" }
-          ]
-        },
-        {
-          "id": "wfh-plumbing",
-          "title": "Wfh Plumbing",
-          "category": "Web Development",
-          "tags": ["Booking System"],
-          "description": "WFH Plumbing website.",
-          "alt": "Wfh Plumbing",
-          "image": "/images/Projects/wfhplumbing.png",
-          "link": "https://wfhplumbing.co.za/",
-          "tech": [
-            { "name": "Web", "icon": "language" },
-            { "name": "System", "icon": "settings" }
-          ]
-        },
-        {
-          "id": "chatio",
-          "title": "Chatio.io AI Chatbot Platform",
-          "category": "AI Solutions",
-          "tags": ["AI Chatbot"],
-          "description": "AI chatbot platform site.",
-          "alt": "Chatio.io",
-          "image": "/images/Projects/chatio.png",
-          "link": "",
-          "tech": [
-            { "name": "AI", "icon": "psychology" },
-            { "name": "Chat", "icon": "chat" }
-          ]
-        },
-        {
-          "id": "aurora-luxe",
-          "title": "Aurora Luxe",
-          "category": "Web Development",
-          "tags": ["Travel"],
-          "description": "Luxury travel website.",
-          "alt": "Aurora Luxe website",
-          "image": "/images/Projects/auroraluxe.jpg",
-          "link": "https://luxtravelsite.netlify.app/",
-          "tech": [
-            { "name": "Web", "icon": "language" },
-            { "name": "Travel", "icon": "flight" }
-          ]
-        }
-      ]
-    },
-    "contact": {
-      "address": "Vredenburg, West Coast & V&A Waterfront, Cape Town",
-      "email": "ignisintellect@gmail.com",
-      "phone": "+27 73 859 5637",
-      "socials": {
-        "instagram": "https://www.instagram.com/ignisintellect/"
+      {
+        "id": "ignis-lead-gen",
+        "title": "Ignis Lead Gen & Sales Tool",
+        "type": "product",
+        "category": "AI Solutions",
+        "tags": ["AI", "Lead Gen"],
+        "description": "Our own AI-powered tool for finding, qualifying and following up with sales leads.",
+        "alt": "Ignis Lead Gen dashboard",
+        "image": "/images/Projects/ignisleadgen.webp",
+        "link": "",
+        "featured": true,
+        "tech": [
+          { "name": "AI", "icon": "psychology" },
+          { "name": "Automation", "icon": "smart_toy" }
+        ]
+      },
+      {
+        "id": "boutique-lagoon",
+        "title": "Boutique Lagoon Escape",
+        "type": "concept",
+        "category": "Web Development",
+        "tags": ["Hospitality"],
+        "description": "Concept site for a Langebaan lagoon guest house, showing what a direct-booking hospitality website can look like.",
+        "alt": "Boutique Lagoon Escape concept website",
+        "image": "/images/Projects/BoutiqueLagoonEscape.webp",
+        "link": "https://ignisdemoglenfinnanguesthouse.netlify.app/",
+        "featured": true,
+        "tech": [
+          { "name": "Web", "icon": "language" },
+          { "name": "Design", "icon": "palette" }
+        ]
+      },
+      {
+        "id": "sea-views",
+        "title": "Breathtaking Sea Views",
+        "type": "concept",
+        "category": "Web Development",
+        "tags": ["Hospitality"],
+        "description": "Concept site for sea-view holiday villas, built around photography and enquiries.",
+        "alt": "Breathtaking Sea Views concept website",
+        "image": "/images/Projects/BreathtakingSeaViews.webp",
+        "link": "https://demoignisdesantavillas.netlify.app/",
+        "featured": false,
+        "tech": [
+          { "name": "Web", "icon": "language" },
+          { "name": "Design", "icon": "palette" }
+        ]
+      },
+      {
+        "id": "aurora-luxe",
+        "title": "Aurora Luxe",
+        "type": "concept",
+        "category": "Web Development",
+        "tags": ["Travel"],
+        "description": "Concept site for a luxury travel brand.",
+        "alt": "Aurora Luxe concept website",
+        "image": "/images/Projects/auroraluxe.webp",
+        "link": "https://luxtravelsite.netlify.app/",
+        "featured": false,
+        "tech": [
+          { "name": "Web", "icon": "language" },
+          { "name": "Travel", "icon": "flight" }
+        ]
+      },
+      {
+        "id": "chatio",
+        "title": "Chatio.io AI Chatbot Platform",
+        "type": "concept",
+        "category": "AI Solutions",
+        "tags": ["AI Chatbot"],
+        "description": "Marketing site concept for an AI chatbot platform.",
+        "alt": "Chatio.io website",
+        "image": "/images/Projects/chatio.webp",
+        "link": "",
+        "featured": false,
+        "tech": [
+          { "name": "AI", "icon": "psychology" },
+          { "name": "Chat", "icon": "chat" }
+        ]
       }
-    }
+    ]
   }
 }

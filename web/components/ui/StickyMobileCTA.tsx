@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-
-const WHATSAPP_NUMBER = "27738595637";
-const WHATSAPP_MESSAGE = "Hi! I'd like to get a quote.";
+import { whatsappUrl } from "@/data/business";
 
 export default function StickyMobileCTA() {
     const pathname = usePathname();
@@ -18,7 +16,6 @@ export default function StickyMobileCTA() {
 
     const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
     return (
         <div className="fixed bottom-6 right-4 z-40 flex flex-col items-center gap-3">
@@ -36,7 +33,7 @@ export default function StickyMobileCTA() {
 
             {!pathname?.startsWith("/contact") && (
                 <a
-                    href={whatsappUrl}
+                    href={whatsappUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] shadow-2xl shadow-[#25D366]/40 hover:scale-105 active:scale-95 transition-transform"

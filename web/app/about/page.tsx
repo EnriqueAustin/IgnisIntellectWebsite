@@ -1,366 +1,185 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Link from "next/link";
-import LocationMapWrapper from "@/components/ui/LocationMapWrapper";
 import BackgroundVideo from "@/components/ui/BackgroundVideo";
+import SectionHeading from "@/components/ui/SectionHeading";
+import Founder from "@/components/sections/Founder";
+import Locations from "@/components/sections/Locations";
+import { servicesData } from "@/data/servicesData";
+import { bookingHref, SITE_URL } from "@/data/business";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "About Us — Cape Town & West Coast Web & AI Agency",
+    title: "About Us | West Coast & Winelands Web and AI Studio",
     description:
-        "Founded in Saldanha and serving Cape Town and the West Coast, Ignis Intellect blends fiery innovation with AI expertise to build transformative web and AI solutions for South African businesses.",
-    keywords: [
-        "about Ignis Intellect",
-        "business workflow automation in cape town",
-        "ai search visibility audit service cape town",
-        "chatgpt visibility optimisation service in cape town",
-        "web to AI transformation Cape Town",
-        "AI agency South Africa",
-        "web development team Cape Town",
-        "tech agency West Coast",
-        "AI consulting Western Cape",
-    ],
-    alternates: { canonical: "https://ignisintellect.com/about" },
+        "Ignis Intellect is a small web and AI studio based in Vredenburg and Paarl, Western Cape. We build websites and practical AI automation for South African businesses.",
+    alternates: { canonical: `${SITE_URL}/about` },
     openGraph: {
-        title: "About Ignis Intellect — Cape Town & West Coast",
+        title: "About Ignis Intellect",
         description:
-            "Meet the team behind Ignis Intellect: a Cape Town & West Coast web development and AI agency helping South African businesses scale with intelligent technology.",
-        url: "https://ignisintellect.com/about",
+            "A small web and AI studio in Vredenburg and Paarl building websites and practical AI for South African businesses.",
+        url: `${SITE_URL}/about`,
         type: "website",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "About Ignis Intellect" }],
     },
 };
 
+const values = [
+    {
+        icon: "handshake",
+        title: "Straight talk",
+        description: "Fixed quotes, plain language, and an honest answer when something isn't worth your money.",
+    },
+    {
+        icon: "target",
+        title: "Results over hype",
+        description: "We measure success in enquiries, bookings and hours saved, not in buzzwords.",
+    },
+    {
+        icon: "trending_up",
+        title: "Start small, grow",
+        description: "Begin with what solves today's problem, then add more as it pays for itself.",
+    },
+    {
+        icon: "verified_user",
+        title: "Responsible AI",
+        description: "Transparent, POPIA-aware AI that keeps your customers' data safe and a human in the loop.",
+    },
+];
+
+const processSteps = [
+    { icon: "call", title: "Free discovery call", description: "We learn how your business works, who your customers are and what's slowing you down." },
+    { icon: "request_quote", title: "Fixed quote & plan", description: "You get a clear scope, timeline and price. No surprises later." },
+    { icon: "draw", title: "Design", description: "We design around one goal per page: getting the enquiry or the booking." },
+    { icon: "build", title: "Build & connect", description: "Fast, mobile-first build, connected to WhatsApp, bookings, email and the tools you already use." },
+    { icon: "rocket_launch", title: "Launch & improve", description: "We launch, watch the results and keep improving, or hand over with full documentation." },
+];
+
 export default function About() {
-    const values = [
-        {
-            icon: "lightbulb",
-            title: "Innovation",
-            description: "Pushing the boundaries of what is possible with AI to keep you ahead of the curve.",
-        },
-        {
-            icon: "person_pin_circle",
-            title: "Client-Focus",
-            description: "Your goals are the heart of our technical strategy, ensuring bespoke outcome-driven results.",
-        },
-        {
-            icon: "trending_up",
-            title: "Scalability",
-            description: "Architecture designed to grow seamlessly with your enterprise from local to global.",
-        },
-        {
-            icon: "verified_user",
-            title: "Ethical AI",
-            description: "Transparent, responsible, and secure AI implementation that respects user data.",
-        },
-    ];
-
-    /* --- Team data hidden for now (placeholder) ---
-    const team = [
-        {
-            name: "Enrique Austin",
-            role: "Founder & AI Lead",
-            badge: "Founder",
-            image: "/enriqueaustin.jpeg",
-            alt: "Professional portrait of Enrique Austin, Founder and AI Lead at Ignis Intellect",
-            linkedin: "https://www.linkedin.com/in/enrique-austin-953a71156/",
-        },
-        {
-            name: "James Laubscher",
-            role: "Co-Founder & Strategy Lead",
-            badge: "Co-Founder",
-            image: "/noImage.jpg",
-            alt: "James Laubscher, Co-Founder and Strategy Lead at Ignis Intellect",
-            linkedin: "#",
-        },
-    ];
-    --- end hidden team data --- */
-
-    const disciplines = [
-        {
-            number: "01",
-            icon: "palette",
-            title: "Branding & Identity Systems",
-            description: "Craft a distinctive visual language and brand architecture that sets you apart in crowded markets.",
-        },
-        {
-            number: "02",
-            icon: "query_stats",
-            title: "Digital Strategy & AI Alignment",
-            description: "Define positioning, messaging, and intelligent automation that accelerate growth and engagement.",
-        },
-        {
-            number: "03",
-            icon: "code",
-            title: "Website Design & Development",
-            description: "Build performant, conversion-focused websites and web apps with modern frameworks and clean code.",
-        },
-        {
-            number: "04",
-            icon: "speed",
-            title: "SEO Architecture & Performance",
-            description: "Engineer visibility from the ground up with technical SEO, Core Web Vitals, and data-driven optimisation.",
-        },
-    ];
-
-    const processSteps = [
-        {
-            icon: "search",
-            title: "Brief & Discovery",
-            description: "Clarify objectives, audience, constraints and success measures.",
-        },
-        {
-            icon: "hub",
-            title: "Strategy & Structure",
-            description: "Define positioning, messaging and the system architecture.",
-        },
-        {
-            icon: "draw",
-            title: "Design",
-            description: "Create a clear visual language and usable interface direction.",
-        },
-        {
-            icon: "build",
-            title: "Build & Integrate",
-            description: "Develop the site or system with performance, SEO and reliability in mind.",
-        },
-        {
-            icon: "rocket_launch",
-            title: "Launch & Evolve",
-            description: "Test, deploy and iterate as the brand and market shift.",
-        },
-    ];
-
     return (
         <div className="flex flex-col min-h-screen">
             <Navbar />
-            <main className="flex-grow">
-                {/* Hero Section */}
-                <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden px-4 pt-32">
+            <main id="main" className="flex-grow">
+                {/* Hero */}
+                <section className="relative min-h-[55vh] flex items-center justify-center overflow-hidden px-4 pt-32">
                     <BackgroundVideo
                         src="/videos/background-videos/WordsEffects.mp4"
-                        poster="/videos/posters/WordsEffects.jpg"
+                        poster="/videos/posters/WordsEffects"
                         autoPlay
                     />
-                    {/* Dark overlay */}
-                    <div className="absolute inset-0 bg-primary/75 z-[1]" />
-                    <div className="relative z-10 max-w-4xl mx-auto px-6 text-center py-20">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-orange/10 border border-accent-orange/20 text-accent-orange text-xs font-bold uppercase tracking-widest mb-6">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-orange opacity-75" />
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-orange" />
-                            </span>
-                            Cape Town&apos;s AI Innovators
-                        </div>
-
-                        <h1 className="text-5xl md:text-7xl font-black text-white leading-tight tracking-tight mb-6">
-                            About <span className="text-accent-orange">Ignis</span> Intellect
+                    <div className="absolute inset-0 bg-primary/80 z-[1]" />
+                    <div className="relative z-10 max-w-4xl mx-auto px-6 text-center py-16">
+                        <p className="text-accent-orange text-xs font-bold uppercase tracking-widest mb-6">About Us</p>
+                        <h1 className="text-4xl md:text-6xl font-black text-white leading-tight tracking-tight mb-6">
+                            Practical web &amp; AI for <span className="text-accent-orange">South African</span> businesses.
                         </h1>
-
-                        <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-                            Founded in Cape Town, we blend fiery innovation with intellectual AI expertise to build transformative digital solutions. We turn complex data into human experiences.
+                        <p className="text-lg md:text-xl text-slate-200 max-w-2xl mx-auto mb-10 leading-relaxed">
+                            Ignis Intellect started on the West Coast with a simple idea: local businesses deserve the same
+                            fast websites and smart automation as big companies, at a price that makes sense here.
                         </p>
-
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <Link
                                 href="/portfolio"
-                                className="w-full sm:w-auto px-8 py-4 orange-gradient text-white font-bold rounded-lg transition-all hover:scale-105 glow-orange text-center flex items-center justify-center gap-2"
+                                className="w-full sm:w-auto px-8 py-4 orange-gradient text-white font-bold rounded-lg transition-all hover:scale-105 glow-orange flex items-center justify-center gap-2"
                             >
-                                View Our Work
-                                <span className="material-symbols-outlined">arrow_forward</span>
+                                See Our Work
+                                <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                             </Link>
                             <Link
-                                href="/contact"
-                                className="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 text-white font-bold rounded-lg hover:bg-white/10 transition-all text-center"
+                                href={bookingHref}
+                                className="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/20 text-white font-bold rounded-lg hover:bg-white/10 transition-all text-center"
                             >
-                                Contact Us
+                                Book a Free Call
                             </Link>
                         </div>
                     </div>
                 </section>
 
-                {/* Values Section */}
+                <Founder />
+
+                {/* Values */}
                 <section className="py-24 bg-background-dark">
                     <div className="max-w-7xl mx-auto px-6">
-                        <div className="mb-16">
-                            <h2 className="text-accent-orange font-bold uppercase tracking-widest text-sm mb-4">Our Core Philosophy</h2>
-                            <h3 className="text-3xl md:text-4xl font-bold text-white">Values that drive our intellect</h3>
-                        </div>
+                        <SectionHeading eyebrow="How We Work" title="What you can expect from us" className="mb-16" />
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {values.map((value, index) => (
-                                <div
-                                    key={index}
-                                    className="p-8 rounded-2xl bg-primary/20 border border-white/5 orange-glow transition-all group"
-                                >
+                            {values.map((value) => (
+                                <div key={value.title} className="p-8 rounded-2xl bg-primary/20 border border-white/10 orange-glow transition-all group">
                                     <div className="w-12 h-12 rounded-lg bg-accent-orange/10 flex items-center justify-center text-accent-orange mb-6 group-hover:bg-accent-orange group-hover:text-white transition-all">
-                                        <span className="material-symbols-outlined">{value.icon}</span>
+                                        <span className="material-symbols-outlined" aria-hidden="true">{value.icon}</span>
                                     </div>
-                                    <h4 className="text-xl font-bold text-white mb-3">{value.title}</h4>
-                                    <p className="text-slate-400 text-sm leading-relaxed">{value.description}</p>
+                                    <h3 className="text-xl font-bold text-white mb-3">{value.title}</h3>
+                                    <p className="text-slate-300 text-sm leading-relaxed">{value.description}</p>
                                 </div>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                {/* What We Do Section */}
-                <section className="py-24 bg-primary/10 relative overflow-hidden">
-                    {/* Decorative background glow */}
-                    <div className="absolute -top-40 -right-40 w-96 h-96 bg-accent-orange/5 rounded-full blur-3xl pointer-events-none" />
-                    <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-accent-orange/5 rounded-full blur-3xl pointer-events-none" />
-
-                    <div className="max-w-7xl mx-auto px-6 relative z-10">
-                        <div className="mb-16 max-w-3xl">
-                            <h2 className="text-accent-orange font-bold uppercase tracking-widest text-sm mb-4">What We Do</h2>
-                            <h3 className="text-3xl md:text-5xl font-bold text-white mb-6">
-                                Four disciplines. <span className="text-accent-orange">One</span> commercial objective.
-                            </h3>
-                            <p className="text-slate-400 text-lg leading-relaxed">
-                                We work across the full digital lifecycle — from positioning and messaging through to design systems, development and optimisation. Each discipline supports sustainable market presence, stronger visibility, and a brand that performs consistently across every touchpoint.
-                            </p>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {disciplines.map((item, index) => (
-                                <div
-                                    key={index}
-                                    className="group relative p-8 rounded-2xl bg-background-dark/80 border border-white/5 hover:border-accent-orange/30 transition-all duration-500 orange-glow"
-                                >
-                                    {/* Number watermark */}
-                                    <span className="absolute top-6 right-8 text-7xl font-black text-white/[0.03] group-hover:text-accent-orange/10 transition-colors duration-500 select-none pointer-events-none">
-                                        {item.number}
-                                    </span>
-
-                                    <div className="flex items-start gap-5 relative z-10">
-                                        <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-accent-orange/10 flex items-center justify-center text-accent-orange group-hover:bg-accent-orange group-hover:text-white transition-all duration-300">
-                                            <span className="material-symbols-outlined text-[28px]">{item.icon}</span>
-                                        </div>
-                                        <div className="flex-1">
-                                            <div className="flex items-center gap-3 mb-3">
-                                                <span className="text-accent-orange font-mono text-sm font-bold opacity-60">{item.number}.</span>
-                                                <h4 className="text-xl font-bold text-white">{item.title}</h4>
-                                            </div>
-                                            <p className="text-slate-400 text-sm leading-relaxed">{item.description}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* Our Process Section */}
-                <section className="py-24 bg-background-dark relative overflow-hidden">
-                    {/* Decorative top line */}
-                    <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-accent-orange/20 to-transparent" />
-
-                    <div className="max-w-7xl mx-auto px-6 relative z-10">
-                        <div className="text-center mb-20">
-                            <h2 className="text-accent-orange font-bold uppercase tracking-widest text-sm mb-4">Our Process</h2>
-                            <h3 className="text-4xl md:text-5xl font-bold text-white mb-4">
-                                Structured thinking.
-                            </h3>
-                            <p className="text-3xl md:text-4xl font-bold text-slate-500">
-                                Measurable outcomes.
-                            </p>
-                        </div>
-
-                        {/* Process timeline */}
-                        <div className="relative max-w-4xl mx-auto">
-                            {/* Vertical connector line (desktop) */}
-                            <div className="hidden md:block absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-accent-orange/40 via-accent-orange/20 to-transparent" />
-
-                            <div className="space-y-8">
-                                {processSteps.map((step, index) => (
-                                    <div key={index} className="group relative flex items-start gap-8">
-                                        {/* Step indicator */}
-                                        <div className="relative flex-shrink-0 z-10">
-                                            <div className="w-16 h-16 rounded-2xl bg-primary/60 border border-white/10 group-hover:border-accent-orange/40 flex items-center justify-center text-accent-orange group-hover:bg-accent-orange/10 transition-all duration-300">
-                                                <span className="material-symbols-outlined text-[28px]">{step.icon}</span>
-                                            </div>
-                                        </div>
-
-                                        {/* Step content */}
-                                        <div className="flex-1 pb-2 pt-2">
-                                            <div className="flex items-center gap-3 mb-2">
-                                                <span className="text-accent-orange/40 font-mono text-xs font-bold tracking-widest">
-                                                    STEP {String(index + 1).padStart(2, "0")}
-                                                </span>
-                                            </div>
-                                            <h4 className="text-xl md:text-2xl font-bold text-white mb-2 group-hover:text-accent-orange transition-colors duration-300">
-                                                {step.title}
-                                            </h4>
-                                            <p className="text-slate-400 leading-relaxed">
-                                                {step.description}
-                                            </p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Location Section */}
-                <section className="py-24 bg-background-dark border-t border-white/5">
+                {/* What we do (same list as everywhere else) */}
+                <section className="py-24 bg-primary/10">
                     <div className="max-w-7xl mx-auto px-6">
-                        <div className="flex flex-col lg:flex-row gap-12 items-center">
-                            <div className="w-full lg:w-1/2 space-y-8">
-                                <div>
-                                    <h2 className="text-accent-orange font-bold uppercase tracking-widest text-sm mb-4">Our Roots</h2>
-                                    <h3 className="text-4xl font-bold text-white mb-6">From Cape Town to the World</h3>
-                                    <p className="text-slate-400 text-lg leading-relaxed">
-                                        Strategically positioned in the tech corridor between Cape Town and the Saldanha Bay industrial zone, we draw inspiration from the vibrant Western Cape tech ecosystem.
-                                    </p>
-                                </div>
-                                <div className="space-y-4">
-                                    <div className="flex items-start gap-4">
-                                        <div className="text-accent-orange mt-1">
-                                            <span className="material-symbols-outlined">location_on</span>
-                                        </div>
-                                        <div>
-                                            <h5 className="text-white font-bold">Innovation Hub</h5>
-                                            <p className="text-slate-400 text-sm">Paarl &amp; Saldanha District, South Africa</p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-start gap-4">
-                                        <div className="text-accent-orange mt-1">
-                                            <span className="material-symbols-outlined">schedule</span>
-                                        </div>
-                                        <div>
-                                            <h5 className="text-white font-bold">Working Hours</h5>
-                                            <p className="text-slate-400 text-sm">Mon - Fri: 08:30 - 17:30 (SAST)</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div className="w-full lg:w-1/2">
-                                <div className="aspect-video w-full rounded-2xl overflow-hidden bg-primary/10 border border-white/10 relative">
-                                    <LocationMapWrapper />
-                                </div>
-                            </div>
+                        <SectionHeading
+                            eyebrow="What We Do"
+                            title={<>Six services. <span className="text-accent-orange">One</span> goal: more customers.</>}
+                            className="mb-16"
+                        />
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {servicesData.map((service) => (
+                                <Link
+                                    key={service.slug}
+                                    href={`/services/${service.slug}`}
+                                    className="group p-8 rounded-2xl bg-background-dark/80 border border-white/10 hover:border-accent-orange/40 transition-all"
+                                >
+                                    <span className="material-symbols-outlined text-accent-orange text-[32px] mb-4 block" aria-hidden="true">{service.icon}</span>
+                                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-accent-orange transition-colors">{service.title}</h3>
+                                    <p className="text-slate-300 text-sm leading-relaxed">{service.features.join(" · ")}</p>
+                                </Link>
+                            ))}
                         </div>
                     </div>
                 </section>
 
-                {/* Final CTA */}
+                {/* Process */}
+                <section className="py-24 bg-background-dark relative overflow-hidden">
+                    <div className="max-w-4xl mx-auto px-6 relative z-10">
+                        <SectionHeading eyebrow="Our Process" title="From first call to launch" align="center" className="mb-16" />
+                        <div className="relative">
+                        <div className="hidden md:block absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-accent-orange/40 via-accent-orange/20 to-transparent" aria-hidden="true" />
+                        <ol className="space-y-8">
+                            {processSteps.map((step, index) => (
+                                <li key={step.title} className="group relative flex items-start gap-8">
+                                    <div className="relative flex-shrink-0 z-10 w-16 h-16 rounded-2xl bg-primary/60 border border-white/10 group-hover:border-accent-orange/40 flex items-center justify-center text-accent-orange transition-all">
+                                        <span className="material-symbols-outlined text-[28px]" aria-hidden="true">{step.icon}</span>
+                                    </div>
+                                    <div className="flex-1 pt-2">
+                                        <p className="text-accent-orange font-mono text-xs font-bold tracking-widest mb-2">
+                                            STEP {String(index + 1).padStart(2, "0")}
+                                        </p>
+                                        <h3 className="text-xl md:text-2xl font-bold text-white mb-2">{step.title}</h3>
+                                        <p className="text-slate-300 leading-relaxed">{step.description}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <Locations />
+
+                {/* CTA */}
                 <section className="py-24 fiery-gradient text-center">
                     <div className="max-w-3xl mx-auto px-6">
-                        <h2 className="text-3xl md:text-5xl font-black text-white mb-8">
-                            Ready to ignite your next project?
-                        </h2>
+                        <h2 className="text-3xl md:text-5xl font-black text-white mb-8">Ready to get more from your website?</h2>
                         <Link
-                            href="/contact"
+                            href={bookingHref}
                             className="inline-block bg-white text-primary hover:bg-slate-200 px-10 py-5 rounded-2xl font-black text-lg transition-all shadow-2xl"
                         >
-                            Get in Touch
+                            Book a Free Call
                         </Link>
                     </div>
                 </section>
             </main>
-
-            {/* Simplified Footer */}
-            {/* Footer */}
             <Footer />
         </div>
     );

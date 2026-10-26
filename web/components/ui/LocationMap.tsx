@@ -3,21 +3,14 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { business } from "@/data/business";
 
-const LOCATIONS = [
-    {
-        name: "Vredenburg Office",
-        description: "Saldanha Bay District, Western Cape",
-        lat: -33.0167,
-        lng: 17.9925,
-    },
-    {
-        name: "Paarl",
-        description: "Paarl, Western Cape",
-        lat: -33.7342,
-        lng: 18.9626,
-    },
-];
+const LOCATIONS = business.locations.map((loc) => ({
+    name: `${loc.name}, ${loc.region}`,
+    description: loc.description,
+    lat: loc.lat,
+    lng: loc.lng,
+}));
 
 // Fit both markers with some padding
 const CENTER_LAT = (LOCATIONS[0].lat + LOCATIONS[1].lat) / 2;

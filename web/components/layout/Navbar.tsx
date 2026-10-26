@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import siteData from "@/data/site.json";
 import { servicesData } from "@/data/servicesData";
+import { bookingHref } from "@/data/business";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
@@ -38,14 +39,14 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 backdrop-blur-xl">
                 <div className="flex justify-between items-center h-20">
                     {/* Logo */}
-                    <Link href="/" className="flex items-center gap-2 group">
+                    <Link href="/" className="flex items-center gap-2 group" aria-label="Ignis Intellect home">
                         <div className="orange-gradient p-1.5 rounded-lg">
                             <span className="material-symbols-outlined text-white" aria-hidden="true">local_fire_department</span>
                         </div>
-                        <h1 className="text-xl font-bold tracking-tight">
+                        <span className="text-xl font-bold tracking-tight font-heading">
                             <span className="text-accent-orange">Ignis</span>
                             <span className="text-white">Intellect</span>
-                        </h1>
+                        </span>
                     </Link>
 
                     {/* Desktop Nav */}
@@ -59,13 +60,20 @@ export default function Navbar() {
                                         ref={dropdownRef}
                                         onMouseEnter={handleMouseEnter}
                                         onMouseLeave={handleMouseLeave}
+                                        onFocus={handleMouseEnter}
+                                        onBlur={(e) => {
+                                            if (!e.currentTarget.contains(e.relatedTarget as Node)) setServicesOpen(false);
+                                        }}
+                                        onKeyDown={(e) => e.key === "Escape" && setServicesOpen(false)}
                                     >
                                         <Link
                                             href={item.path}
+                                            aria-haspopup="true"
+                                            aria-expanded={servicesOpen}
                                             className="flex items-center gap-1 text-sm font-medium text-slate-300 hover:text-accent-orange transition-colors"
                                         >
                                             {item.label}
-                                            <span className={cn(
+                                            <span aria-hidden="true" className={cn(
                                                 "material-symbols-outlined text-base transition-transform duration-200",
                                                 servicesOpen && "rotate-180"
                                             )}>
@@ -98,7 +106,7 @@ export default function Navbar() {
                                                                 <p className="text-white text-sm font-semibold group-hover:text-accent-orange transition-colors">
                                                                     {service.title}
                                                                 </p>
-                                                                <p className="text-white/40 text-xs leading-snug mt-0.5">
+                                                                <p className="text-white/60 text-xs leading-snug mt-0.5">
                                                                     {service.features.slice(0, 3).join(" · ")}
                                                                 </p>
                                                             </div>
@@ -136,16 +144,24 @@ export default function Navbar() {
                     <div className="flex items-center gap-4">
                         <Link
                             href="/contact"
-                            className="hidden lg:flex px-5 py-2.5 rounded-lg bg-primary text-white text-sm font-bold border border-primary/50 hover:bg-primary/80 transition-all"
+                            className="hidden md:flex text-sm font-medium text-slate-300 hover:text-accent-orange transition-colors"
                         >
                             Contact
                         </Link>
-                        <button
-                            className="md:hidden text-white"
-                            onClick={() => setIsOpen(!isOpen)}
-                            aria-label="Toggle menu"
+                        <Link
+                            href={bookingHref}
+                            className="hidden lg:flex px-5 py-2.5 rounded-lg orange-gradient text-white text-sm font-bold hover:shadow-[0_0_20px_-5px_#ff6b00] transition-all"
                         >
-                            <span className="material-symbols-outlined text-2xl">
+                            Book a Call
+                        </Link>
+                        <button
+                            className="md:hidden text-white p-2 -mr-2"
+                            onClick={() => setIsOpen(!isOpen)}
+                            aria-label={isOpen ? "Close menu" : "Open menu"}
+                            aria-expanded={isOpen}
+                            aria-controls="mobile-menu"
+                        >
+                            <span className="material-symbols-outlined text-2xl" aria-hidden="true">
                                 {isOpen ? "close" : "menu"}
                             </span>
                         </button>
@@ -155,9 +171,10 @@ export default function Navbar() {
 
             {/* Mobile Dropdown */}
             <div
+                id="mobile-menu"
                 className={cn(
                     "md:hidden absolute top-full left-0 right-0 overflow-hidden transition-all duration-300 ease-in-out",
-                    isOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+                    isOpen ? "max-h-[700px] opacity-100" : "max-h-0 opacity-0 invisible"
                 )}
             >
                 <div className="bg-[rgba(10,18,28,0.97)] border-b border-white/10 shadow-2xl flex flex-col p-6 gap-4" style={{ backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' }}>
@@ -168,9 +185,10 @@ export default function Navbar() {
                                     <button
                                         className="flex items-center justify-between w-full text-lg font-medium text-slate-200 hover:text-accent-orange transition-colors"
                                         onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                                        aria-expanded={mobileServicesOpen}
                                     >
                                         {item.label}
-                                        <span className={cn(
+                                        <span aria-hidden="true" className={cn(
                                             "material-symbols-outlined text-xl transition-transform duration-200",
                                             mobileServicesOpen && "rotate-180"
                                         )}>
@@ -218,6 +236,13 @@ export default function Navbar() {
                             </Link>
                         );
                     })}
+                    <Link
+                        href={bookingHref}
+                        className="mt-2 text-center orange-gradient text-white font-bold py-3 rounded-lg"
+                        onClick={() => setIsOpen(false)}
+                    >
+                        Book a Free Call
+                    </Link>
                 </div>
             </div>
         </header>

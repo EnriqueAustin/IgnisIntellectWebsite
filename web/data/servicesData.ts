@@ -25,6 +25,7 @@ export interface ServiceDetail {
     }[];
     pricing: PricingTier[];
     whyChooseUs: string[];
+    /** Local screenshot of real work. Empty → an icon panel is shown instead. */
     image: string;
     imageAlt: string;
 }
@@ -36,7 +37,7 @@ export const servicesData: ServiceDetail[] = [
         label: "Architecture",
         title: "Web Development",
         shortDescription:
-            "Custom Web Applications, E-Commerce Platforms, and CMS Solutions (WordPress/Headless). We build responsive & SEO-friendly sites optimized for performance.",
+            "Custom Web Applications, E-Commerce Platforms, and CMS Solutions (WordPress/Headless). We build responsive & SEO-friendly sites optimised for performance.",
         heroDescription:
             "From landing pages to full-scale e-commerce platforms, we craft high-performance web experiences that load fast, rank high, and convert visitors into customers.",
         features: [
@@ -158,15 +159,14 @@ export const servicesData: ServiceDetail[] = [
             },
         ],
         whyChooseUs: [
-            "Cape Town based team with 10+ years experience",
+            "Western Cape team: Vredenburg & Paarl, serving Cape Town",
             "Modern tech stack: Next.js, React, TypeScript",
-            "Lighthouse performance scores above 90",
+            "Built to score 90+ on Google Lighthouse",
             "SEO-first approach for organic growth",
             "Ongoing support and maintenance options",
         ],
-        image:
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuAzYAeh-6qNNBzrovpWVIf6bzgtCAwthcIZiGYaT9-a2ynwt7Nf__RFDsZq6Wi5S-jFZ90KnG3RDx5S6tjQx7OzVxaz3Ca5_psa6aO8l56Lv5NSwde7Tj5WMYv0kUdSi0tf87Ghkg13SPTIVO1788Hp3aE9hOwtu76JyJLhfc2PREDzJo6TNFEvIQe7fIbzvMMzdDceqF41NP-XWp2cxQRGfGtwzllE4quQ_HQCk0MUh5UehUQJo_TCr2dP9w7bq2Axx7b6vnbEiM9J",
-        imageAlt: "Modern code editor and minimalist workspace",
+        image: "/images/Projects/BreathtakingSeaViews.webp",
+        imageAlt: "Breathtaking Sea Views concept website built by Ignis Intellect",
     },
     {
         slug: "ai-automation",
@@ -188,7 +188,7 @@ export const servicesData: ServiceDetail[] = [
                 icon: "smart_toy",
                 title: "AI Chatbots & Agents",
                 description:
-                    "Conversational AI powered by GPT that handles customer queries, qualifies leads, and books appointments 24/7.",
+                    "Conversational AI powered by leading language models that handles customer queries, qualifies leads, and books appointments 24/7.",
             },
             {
                 icon: "account_tree",
@@ -261,7 +261,7 @@ export const servicesData: ServiceDetail[] = [
                 features: [
                     "Unlimited channels",
                     "Unlimited conversations",
-                    "Custom AI agents with GPT-4",
+                    "Custom AI agents on current leading models",
                     "Advanced workflow automation",
                     "Full CRM/ERP integration",
                     "WhatsApp Business API",
@@ -273,15 +273,14 @@ export const servicesData: ServiceDetail[] = [
             },
         ],
         whyChooseUs: [
-            "Proven AI implementations across SA businesses",
-            "WhatsApp Business API certified partner",
-            "Custom GPT-4 powered solutions",
-            "Average 40% reduction in support costs",
+            "Built for how South Africans actually buy: WhatsApp first",
+            "Official WhatsApp Business Platform integrations",
+            "Powered by current leading models (OpenAI, Anthropic, Google)",
+            "Start small with one workflow, then scale what works",
             "Ongoing monitoring and optimisation",
         ],
-        image:
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuDZym24CoFc3sXj2s3e9a8CMpE2KU27-XDd44dUn52MdsB3uATzlafk72q57SNDXyntPWbkLDhDxj1B4rB8PdS8Di3xkGe-fiiyeSbq0JEheYxRY5XpPHO8APBVN9vAJj_k_xxYjXPsjiakn7dfm9hF-dAy8OQ--CG094lerPQMSPKhDB22rruUhLibvomxiRE0U-54p8rAWO-ROTuedWloSaY0CbVmM6haxRPmL9Ztwfbvr5B_NTiXosHycu0P2eMpIR1qMnQ5_TsZ",
-        imageAlt: "Abstract glowing blue and orange neural network",
+        image: "/images/Projects/ignisleadgen.webp",
+        imageAlt: "Ignis Lead Gen AI sales tool dashboard",
     },
     {
         slug: "design-creative",
@@ -289,12 +288,12 @@ export const servicesData: ServiceDetail[] = [
         label: "Aesthetics",
         title: "Design & Creative",
         shortDescription:
-            "UI/UX Design and User-Centered Interfaces that captivate and convert. We focus on intuitive layouts and visual storytelling.",
+            "UI/UX Design and User-Centred Interfaces that captivate and convert. We focus on intuitive layouts and visual storytelling.",
         heroDescription:
             "Beautiful, intuitive designs that tell your brand's story and guide users to action. From brand identity to interactive prototypes — we create experiences that convert.",
         features: [
             "UI/UX Design",
-            "User-Centered UI",
+            "User-Centred UI",
             "Brand Identity",
             "Prototyping",
         ],
@@ -389,15 +388,14 @@ export const servicesData: ServiceDetail[] = [
             },
         ],
         whyChooseUs: [
-            "Award-calibre design team in Cape Town",
+            "Design and development under one roof",
             "User-centred design methodology",
             "Figma-based collaborative workflow",
-            "Designs that consistently boost conversions 25%+",
+            "Designed around one goal per page: enquiries or bookings",
             "Seamless handoff to development team",
         ],
-        image:
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuBr32QYAwBubuReorQIAliVL3TbZt1EmFI0XpNQeXdhdIE3rseT4aqwVUIOr3IIiOVYfcvsTAwdczjhmdC6aoKIntr4wAQIFHK_z7qBpGdU92Vvnq1ltFqPdcpv4Ls4TXqdq_tUwL1pNfpTVWMTNgSWkjLL_EvKWuuEtSRiNbGdcsiFpGn_HulJYUNubHW8IDNLNuLnwJz5ENUlOIJy7GixNra-tFpsNj0JHLrzRD7291_-slBsIuOLI-0xLA0u_OdxhQ3CMnWsXLNf",
-        imageAlt: "Digital design workspace",
+        image: "/images/Projects/auroraluxe.webp",
+        imageAlt: "Aurora Luxe concept website design",
     },
     {
         slug: "consulting-education",
@@ -509,9 +507,8 @@ export const servicesData: ServiceDetail[] = [
             "ROI-focused recommendations",
             "Ongoing support beyond the initial engagement",
         ],
-        image:
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuBsGFdrKbZA4eqfpF1kjMwLXlSyL5Mj8XbAX5_xj2MFN_nZ-5OlTEQmHvRpZX06JgxwcNdFrtRQFycEMAY5ANHTZLP3aFr7GLmP3nuJLK3gF4p3WimyUsBcaebb4VK7uGj_DrsX5hyqqPTW8C7SuQa9Psknm22-_cwqhs8bTwmZ11JeQkOda3cUGA50Pw6Q6BvNun4pr3fDuKtQ3kLDjPw-LKbWt8SVCb0SCWCHdC7pUu3WdCusYC-0em9jUCeIeYEC73CfFv2v0TTE",
-        imageAlt: "Team collaboration and strategy session",
+        image: "",
+        imageAlt: "",
     },
     {
         slug: "audits-assessments",
@@ -519,14 +516,14 @@ export const servicesData: ServiceDetail[] = [
         label: "Validation",
         title: "Audits & Assessments",
         shortDescription:
-            "AI Readiness Audits (evaluating business processes & maturity) and SEO/Digital Performance Audits to identify opportunities for growth.",
+            "AI Readiness Audits, SEO audits, and AI Search Visibility audits that show whether ChatGPT and Google's AI recommend your business.",
         heroDescription:
             "Uncover hidden opportunities and fix what's holding you back. Our audits give you a clear, data-driven picture of where you stand and exactly what to do next.",
         features: [
             "AI Readiness",
             "Process Evaluation",
             "SEO Audits",
-            "Performance Check",
+            "AI Search Visibility",
         ],
         detailedFeatures: [
             {
@@ -542,10 +539,10 @@ export const servicesData: ServiceDetail[] = [
                     "Evaluate your organisation's data maturity, processes, and infrastructure to determine AI adoption potential.",
             },
             {
-                icon: "analytics",
-                title: "Digital Performance Review",
+                icon: "travel_explore",
+                title: "AI Search Visibility Audit",
                 description:
-                    "Comprehensive review of your digital presence — website, social media, and online marketing effectiveness.",
+                    "Find out whether ChatGPT, Gemini, Perplexity and Google's AI Overviews recommend your business, and get a plan to fix it: structured data, llms.txt, content and reviews.",
             },
             {
                 icon: "security",
@@ -621,13 +618,12 @@ export const servicesData: ServiceDetail[] = [
         whyChooseUs: [
             "Data-driven, objective assessments",
             "Actionable recommendations, not just reports",
-            "Industry benchmarking included",
+            "Plain-language findings, no jargon",
             "Follow-up support for implementation",
             "Turn insights into measurable improvements",
         ],
-        image:
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuBsGFdrKbZA4eqfpF1kjMwLXlSyL5Mj8XbAX5_xj2MFN_nZ-5OlTEQmHvRpZX06JgxwcNdFrtRQFycEMAY5ANHTZLP3aFr7GLmP3nuJLK3gF4p3WimyUsBcaebb4VK7uGj_DrsX5hyqqPTW8C7SuQa9Psknm22-_cwqhs8bTwmZ11JeQkOda3cUGA50Pw6Q6BvNun4pr3fDuKtQ3kLDjPw-LKbWt8SVCb0SCWCHdC7pUu3WdCusYC-0em9jUCeIeYEC73CfFv2v0TTE",
-        imageAlt: "Data analysis and audit charts",
+        image: "",
+        imageAlt: "",
     },
     {
         slug: "support-maintenance",
@@ -642,7 +638,7 @@ export const servicesData: ServiceDetail[] = [
             "Maintenance",
             "Updates",
             "AI Monitoring",
-            "Optimization",
+            "Optimisation",
         ],
         detailedFeatures: [
             {
@@ -738,13 +734,12 @@ export const servicesData: ServiceDetail[] = [
         ],
         whyChooseUs: [
             "Proactive monitoring, not reactive fixes",
-            "Cape Town based team for local support",
+            "Local Western Cape support, same time zone",
             "Transparent monthly reporting",
             "No lock-in contracts — cancel anytime",
-            "Proven 99.9% uptime track record",
+            "Uptime monitoring with alerts on every plan",
         ],
-        image:
-            "https://lh3.googleusercontent.com/aida-public/AB6AXuAzYAeh-6qNNBzrovpWVIf6bzgtCAwthcIZiGYaT9-a2ynwt7Nf__RFDsZq6Wi5S-jFZ90KnG3RDx5S6tjQx7OzVxaz3Ca5_psa6aO8l56Lv5NSwde7Tj5WMYv0kUdSi0tf87Ghkg13SPTIVO1788Hp3aE9hOwtu76JyJLhfc2PREDzJo6TNFEvIQe7fIbzvMMzdDceqF41NP-XWp2cxQRGfGtwzllE4quQ_HQCk0MUh5UehUQJo_TCr2dP9w7bq2Axx7b6vnbEiM9J",
-        imageAlt: "Server monitoring and maintenance dashboard",
+        image: "",
+        imageAlt: "",
     },
 ];

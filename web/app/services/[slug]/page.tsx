@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { servicesData } from "@/data/servicesData";
 import type { Metadata } from "next";
 import BackgroundVideo from "@/components/ui/BackgroundVideo";
+import { business, bookingHref, SITE_URL } from "@/data/business";
 
 export async function generateStaticParams() {
     return servicesData.map((service) => ({
@@ -20,9 +21,9 @@ export async function generateMetadata({
     const { slug } = await params;
     const service = servicesData.find((s) => s.slug === slug);
     if (!service) return { title: "Service Not Found" };
-    const url = `https://ignisintellect.com/services/${service.slug}`;
+    const url = `${SITE_URL}/services/${service.slug}`;
     return {
-        title: `${service.title} in Cape Town & West Coast`,
+        title: `${service.title} | Pricing from ${(service.pricing.find((t) => t.featured) ?? service.pricing[0]).price}`,
         description: service.heroDescription,
         alternates: { canonical: url },
         openGraph: {
@@ -46,7 +47,6 @@ export default async function ServicePage({
         notFound();
     }
 
-    const SITE_URL = "https://ignisintellect.com";
     const serviceJsonLd = {
         "@context": "https://schema.org",
         "@type": "Service",
@@ -54,8 +54,9 @@ export default async function ServicePage({
         description: service.heroDescription,
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: [
-            { "@type": "City", name: "Cape Town" },
             { "@type": "AdministrativeArea", name: "West Coast" },
+            { "@type": "AdministrativeArea", name: "Cape Winelands" },
+            { "@type": "City", name: "Cape Town" },
             { "@type": "AdministrativeArea", name: "Western Cape" },
             { "@type": "Country", name: "South Africa" },
         ],
@@ -89,24 +90,24 @@ export default async function ServicePage({
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
             />
             <Navbar />
-            <main className="flex-grow">
+            <main id="main" className="flex-grow">
                 {/* Hero Section */}
                 <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden px-4 pt-32">
                     <BackgroundVideo
                         src="/videos/background-videos/Mesh.mp4"
-                        poster="/videos/posters/Mesh.jpg"
+                        poster="/videos/posters/Mesh"
                         autoPlay
                     />
                     {/* Dark overlay */}
-                    <div className="absolute inset-0 bg-primary/75 z-[1]" />
+                    <div className="absolute inset-0 bg-primary/80 z-[1]" />
                     <div className="relative z-10 max-w-4xl text-center py-20">
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-orange/10 border border-accent-orange/20 text-accent-orange text-xs font-bold uppercase tracking-widest mb-6">
-                            <span className="material-symbols-outlined text-base">
+                            <span className="material-symbols-outlined text-base" aria-hidden="true">
                                 {service.icon}
                             </span>
                             {service.label}
                         </div>
-                        <h1 className="text-white text-5xl md:text-7xl font-black leading-tight tracking-tight mb-6">
+                        <h1 className="text-white text-4xl md:text-6xl font-black leading-tight tracking-tight mb-6">
                             {service.title}
                         </h1>
                         <p className="text-white/80 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -114,10 +115,10 @@ export default async function ServicePage({
                         </p>
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <Link
-                                href="/contact"
+                                href={bookingHref}
                                 className="w-full sm:w-auto px-8 py-4 orange-gradient text-white font-bold rounded-lg transition-all hover:scale-105 glow-orange text-center"
                             >
-                                Get a Free Quote
+                                Book a Free Call
                             </Link>
                             <Link
                                 href="#pricing"
@@ -137,7 +138,7 @@ export default async function ServicePage({
                                 What&apos;s Included
                             </h2>
                             <p className="text-white/60 text-lg max-w-2xl mx-auto">
-                                Everything you need to succeed — no hidden costs, no surprises.
+                                What you get, in plain language.
                             </p>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -172,8 +173,8 @@ export default async function ServicePage({
                                 <span className="text-accent-orange text-glow">Pricing</span>
                             </h2>
                             <p className="text-white/60 text-lg max-w-2xl mx-auto">
-                                Competitive rates based on the Cape Town market. Choose the plan that
-                                fits your needs — upgrade anytime.
+                                Published starting prices in rand. Every project still gets a fixed quote
+                                before we start, and you can upgrade anytime.
                             </p>
                         </div>
                         {service.pricing.filter((t) => t.featured).map((tier, index) => (
@@ -232,9 +233,11 @@ export default async function ServicePage({
 
                         {service.pricing.filter((t) => !t.featured).length > 0 && (
                             <>
-                                <p className="text-center text-white/40 text-sm uppercase tracking-widest mb-8">
-                                    Or choose a one-time build
-                                </p>
+                                {service.pricing.some((t) => t.featured) && (
+                                    <p className="text-center text-white/60 text-sm uppercase tracking-widest mb-8">
+                                        Or choose a one-time build
+                                    </p>
+                                )}
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                                     {service.pricing.filter((t) => !t.featured).map((tier, index) => (
                                         <div
@@ -290,8 +293,8 @@ export default async function ServicePage({
                                 </div>
                             </>
                         )}
-                        <p className="text-center text-white/40 text-sm mt-10">
-                            {/* All prices include VAT.*/}Custom packages available on request.{" "} 
+                        <p className="text-center text-white/60 text-sm mt-10">
+                            {business.pricingNote} Custom packages available on request.{" "}
                             <Link href="/contact" className="text-accent-orange hover:underline">
                                 Contact us
                             </Link>{" "}
@@ -315,7 +318,7 @@ export default async function ServicePage({
                                     className="flex items-center gap-5 p-6 rounded-xl bg-white/[0.03] border border-white/5 hover:border-accent-orange/20 transition-all"
                                 >
                                     <div className="w-10 h-10 rounded-lg orange-gradient flex items-center justify-center shrink-0">
-                                        <span className="material-symbols-outlined text-white text-xl">
+                                        <span className="material-symbols-outlined text-white text-xl" aria-hidden="true">
                                             check
                                         </span>
                                     </div>
@@ -338,15 +341,15 @@ export default async function ServicePage({
                             ?
                         </h2>
                         <p className="text-white/70 text-lg mb-10 max-w-2xl mx-auto">
-                            Let&apos;s discuss your project and find the perfect package for
-                            your business.
+                            Book a free call and we&apos;ll recommend the right package, or tell you
+                            honestly if you don&apos;t need one yet.
                         </p>
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                             <Link
-                                href="/contact"
+                                href={bookingHref}
                                 className="inline-block px-10 py-5 orange-gradient text-white font-black text-xl rounded-xl transition-all hover:scale-105 glow-orange shadow-2xl"
                             >
-                                Start Your Project
+                                Book a Free Call
                             </Link>
                             <Link
                                 href="/services"

@@ -33,19 +33,27 @@
 | Font      | Variable          | Usage                            |
 |-----------|-------------------|----------------------------------|
 | **Inter** | `--font-inter`    | Body text, UI, navigation (`font-display`, `font-sans`) |
-| **Poppins** | `--font-poppins` | Headings (`font-heading`)       |
+| **Poppins** | `--font-poppins` | All `h1`–`h4` automatically (base layer in `globals.css`); `font-heading` for non-heading brand text |
 
 ### Font Weights Used
-- Inter: 300, 400, 500, 600, 700, 800, 900
-- Poppins: 400, 500, 600, 700, 800, 900
+- Inter: variable
+- Poppins: 600, 700, 800, 900
 
-### Heading Scale
+### Heading Rules
+- **One `h1` per page** (the page title). The logo is a `<span>`, never a heading.
+- Headings follow document order: `h1` → `h2` (section titles) → `h3` (cards/items). Don't skip levels.
+- Section eyebrow labels ("WHAT WE DO") are `<p>`, not headings. Use `components/ui/SectionHeading.tsx`.
+
 | Element | Size                  | Weight       | Color        |
 |---------|-----------------------|--------------|--------------|
-| h1      | `text-5xl md:text-7xl` | `font-black` | `text-white` |
-| h2      | `text-3xl md:text-5xl` | `font-bold` / `font-extrabold` | `text-white` |
-| h3      | `text-3xl md:text-4xl` | `font-bold` / `font-extrabold` | `text-white` |
-| Section label | `text-sm`        | `font-bold uppercase tracking-widest` | `text-accent-orange` |
+| h1      | `text-4xl md:text-6xl` (home hero: up to `md:text-7xl`) | `font-black` | `text-white` |
+| h2      | `text-3xl md:text-5xl` | `font-extrabold` | `text-white` |
+| h3      | `text-xl` – `text-2xl` | `font-bold` | `text-white` |
+| Eyebrow (`<p>`) | `text-sm`        | `font-bold uppercase tracking-widest` | `text-accent-orange` |
+
+### Contrast
+- Body text on dark backgrounds: `text-slate-300` (or `slate-200`). Muted/meta text: `text-slate-400` minimum.
+- **Don't use** `text-slate-500`, `text-white/40` or lower for readable text; they fail WCAG AA on navy.
 
 ---
 
@@ -69,7 +77,12 @@ Defined in `app/globals.css`:
 
 - **Icon Set**: [Material Symbols Outlined](https://fonts.google.com/icons) (Google)
 - **Usage**: `<span className="material-symbols-outlined">icon_name</span>`
-- **Loaded via**: `<link>` in `layout.tsx` `<head>`
+- **Loaded via**: `<link>` in `layout.tsx` using `MATERIAL_SYMBOLS_URL` from `data/icons.ts`. The URL only requests
+  the icons we use (~17 KB instead of ~3 MB).
+- `data/icons.ts` is **auto-generated** by `scripts/generate-icon-list.mjs`, which runs before `npm run dev` and
+  `npm run build`. It finds icons in `icon: "..."` data fields and in `material-symbols-outlined` span text. If you
+  choose an icon some other way (e.g. a ternary), add it to `EXTRA` in that script.
+- Decorative icons get `aria-hidden="true"`.
 - **Do NOT use** Lucide React or other icon libraries for new pages — use Material Symbols for consistency.
 
 ### Common Icons
@@ -145,13 +158,9 @@ grid grid-cols-2 lg:grid-cols-4 gap-8                   — Stats bar
 | **Outline**   | `px-6 py-3 rounded-lg border border-white/20 text-white hover:bg-white/5` |
 
 ### Section Headers
+Use the shared component (eyebrow `<p>` + `<h2>`):
 ```tsx
-<h2 className="text-accent-orange font-bold tracking-widest uppercase text-sm mb-3">
-  Section Label
-</h2>
-<h3 className="text-4xl font-extrabold text-white">
-  Section Title
-</h3>
+<SectionHeading eyebrow="What We Do" title="Section Title" description="Optional intro" align="center" />
 ```
 
 ### Badge (Animated Ping Dot)
@@ -174,26 +183,34 @@ grid grid-cols-2 lg:grid-cols-4 gap-8                   — Stats bar
 ```
 web/
 ├── app/
-│   ├── globals.css          ← Theme + custom utilities
-│   ├── layout.tsx           ← Root layout, fonts, dark mode, Material Symbols
-│   ├── page.tsx             ← Homepage
-│   └── about/page.tsx       ← About page
+│   ├── globals.css               ← Theme, utilities, heading font, fade-up animation
+│   ├── layout.tsx                ← Root layout, fonts, JSON-LD, icon font, skip link
+│   ├── page.tsx                  ← Homepage
+│   ├── about/ contact/ portfolio/ services/ services/[slug]/ privacy-policy/
+│   └── services/[slug]/opengraph-image.tsx  ← Per-service social share images
 ├── components/
-│   ├── layout/
-│   │   ├── Navbar.tsx       ← Shared sticky header
-│   │   └── Footer.tsx       ← Shared 4-column footer
-│   └── sections/
-│       ├── Hero.tsx
-│       ├── Services.tsx
-│       ├── Stats.tsx
-│       ├── Portfolio.tsx
-│       ├── Testimonials.tsx
-│       └── ContactCTA.tsx
-├── data/site.json           ← Site metadata & navigation
-├── lib/utils.ts             ← cn() helper (clsx + tailwind-merge)
-├── tailwind.config.ts       ← Tailwind config (colors, fonts, dark mode)
-└── DESIGN_SYSTEM.md         ← THIS FILE
+│   ├── layout/   Navbar.tsx, Footer.tsx (legal business details live in the footer)
+│   ├── sections/ Hero, Stats, Offers, Services, Portfolio, PortfolioGrid, Founder,
+│   │             Testimonials, Locations, FAQ, ContactCTA
+│   └── ui/       ContactForm (shared, accessible, POPIA notice), SectionHeading,
+│                 ProjectTypeBadge, ServiceVisual, BackgroundVideo, LocationMap, StickyMobileCTA
+├── data/
+│   ├── business.ts               ← ONE source of truth: contact, legal, hours, locations, stats, booking URL
+│   ├── servicesData.ts           ← Services, features and pricing (used everywhere services appear)
+│   ├── site.json                 ← SEO metadata, navigation, portfolio projects, testimonials
+│   └── icons.ts                  ← AUTO-GENERATED icon list (do not edit)
+├── scripts/generate-icon-list.mjs
+├── public/llms.txt               ← Plain-text summary for AI assistants (keep prices in sync)
+└── DESIGN_SYSTEM.md              ← THIS FILE
 ```
+
+### Content rules
+- **Never hard-code** phone, email, hours, locations or stats in components. Import from `data/business.ts`.
+- **Every claim must be true and consistent.** No unverifiable numbers ("40% savings", "99.9% uptime") without evidence.
+- **Portfolio items carry a `type`**: `client` (real paid work), `product` (our own), or `concept` (demo). Never present a demo as client work.
+- **Testimonials** go in `site.json → testimonials` only with the client's permission, real name and business. The section stays hidden while the list is empty.
+- **Images:** local WebP, max 1200px wide for screenshots. Posters need `name.webp` (1920w) and `name-mobile.webp` (800w). No hot-linked or AI-generated stock images.
+- **Video:** background videos only play on desktop. Phones always get the poster.
 
 ---
 
@@ -201,9 +218,9 @@ web/
 
 | Pattern              | Implementation                                    |
 |----------------------|---------------------------------------------------|
-| Page entry           | Framer Motion `initial={{ opacity: 0, y: 30 }}`  |
+| Page entry           | `.animate-fade-up` CSS class (respects reduced motion) |
 | Ping dot (badge)     | Tailwind `animate-ping` on pseudo-element         |
-| Hover zoom (images)  | `group-hover:scale-110 transition-transform duration-500-700` |
+| Hover zoom (images)  | `group-hover:scale-105 transition-transform duration-500-700` |
 | Hover border glow    | `.orange-glow` class                              |
 | Link arrow slide     | `group-hover:gap-3` (gap increases on hover)      |
 | Smooth scroll        | `<html className="scroll-smooth">`                |
@@ -218,9 +235,11 @@ web/
 2. Import and use `<Footer />` at the bottom (or simplified inline footer for inner pages)
 3. Use `font-display` body font (inherited from layout)
 4. Use `text-accent-orange` for all accent text — never raw hex
-5. Use Material Symbols for all icons
+5. Use Material Symbols for all icons (with `aria-hidden="true"` when decorative)
 6. Section backgrounds alternate between `bg-background-dark`, `bg-primary/10`, `fiery-gradient`
 7. All images use `rounded-xl` or `rounded-2xl` or `rounded-3xl`
 8. Ensure mobile responsiveness with `md:` and `lg:` breakpoints
 9. Add page metadata via `export const metadata: Metadata = { ... }`
 10. Test at `320px`, `768px`, and `1280px` widths
+11. Exactly one `h1`; wrap content in `<main id="main">` (the skip link targets it)
+12. Pull contact/legal info from `data/business.ts`; link forms to `/privacy-policy`

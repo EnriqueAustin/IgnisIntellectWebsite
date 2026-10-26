@@ -42,3 +42,6 @@ next-env.d.ts
 
 # lock files
 package-lock.json
+
+# build logs
+build_log*.txt
