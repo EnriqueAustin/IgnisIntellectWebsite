@@ -109,7 +109,7 @@ export const projects: Project[] = [
         theme: "aeroglow",
         kind: "App and website",
         line: "A vehicle check-in that settles arguments before they start.",
-        intro: "AeroGlow Detailing works on other people's cars. The app records the condition of each one before work starts, and the customer signs to it. AeroGlow is connected to our studio.",
+        intro: "AeroGlow Detailing is our founder's own business, and it works on other people's cars. The app records the condition of each one before work starts, and the customer signs to it.",
         phone: phone("aeroglow-map", "AeroGlow damage map: a car seen from above with two numbered marks."),
         parts: [
             {

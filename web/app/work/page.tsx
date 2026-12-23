@@ -15,7 +15,7 @@ export default function Work() {
         <Shell theme="ash">
             <section className="px-(--pad) pt-[clamp(130px,15vw,210px)] pb-[clamp(48px,6vw,88px)]" data-theme="ash">
                 <h1>Work</h1>
-                <p className="lede mt-7">Two products of our own, systems for working businesses, and websites. Screens show demo companies and sample data.</p>
+                <p className="lede mt-7">Two products of our own, systems for two businesses we know from the inside, and websites. Screens show demo companies and sample data.</p>
             </section>
 
             {projects.map((p, i) => (

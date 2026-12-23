@@ -21,7 +21,7 @@
 - [Fieldio](https://ignisintellect.com/work/fieldio): our product, job management for South African trades
 - [PropertyOS](https://ignisintellect.com/work/propertyos): our product, front desk software for guest houses and lodges
 - [WFH Plumbing](https://ignisintellect.com/work/wfh-plumbing): inspection, job card, stock and vehicle apps, plus a WordPress website, for the founder's family business
-- [AeroGlow](https://ignisintellect.com/work/aeroglow): vehicle check-in app and website for a car detailing business connected to the studio
+- [AeroGlow](https://ignisintellect.com/work/aeroglow): vehicle check-in app and website for the founder's own car detailing business
 
 ## Pages
 
