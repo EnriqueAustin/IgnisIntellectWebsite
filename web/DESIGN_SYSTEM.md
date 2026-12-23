@@ -2,6 +2,8 @@
 
 **Idea:** we turn paperwork into software. Ignis means fire, so the home page burns a real paper form away to show the app that replaced it. That is the one big piece of motion on the site. Keep everything else still.
 
+**Logo:** `components/Mark.tsx`, a page burning away from its corner. One colour, always the text colour. The icon files in `app/` use the same shape.
+
 ## Colour
 
 Tokens and themes live in `app/globals.css`. A section sets `data-theme`, and text, buttons and links follow.
@@ -19,10 +21,20 @@ A new project gets its own theme there, plus its name in `Theme` (`data/work.ts`
 
 Mona Sans only. Headings are wide (118%) and heavy (800). Big list rows are light (300). Body is 17px.
 
+Use these sizes and no others: `--t-sm` (labels, captions), body, `--t-md` (`.lede`), `--t-lg` (h3, `.text-lg-step`), `--t-xl` (h2, `.statement`), `--t-2xl` (h1, product names). The last three are capped by screen width so large text settings don't push the page sideways.
+
 ## Layout
 
-- `.sec` for section spacing, `.split` for heading beside text, `.duo` for a desktop and phone pair, `.wall` for a row of phones, `.sites` for website shots.
+- Spacing steps: `--s-3`, `--s-4`, `--s-5`, `--gap` (between sections), `--top` (page tops), `--col` (between columns), `--pad` (page edge).
+- Phone layout is below 700px. Tablets get the full menu and two columns.
+- `.sec` for section spacing, `.split` for heading beside text, `.split-top` for a heading that stays put beside a list, `.statement` for one large paragraph, `.duo` for a desktop and phone pair, `.wall` for a row of phones, `.sites` for website shots.
 - The page's `Shell` theme must match its first section, because the header sits on top of it.
+
+## Project pages
+
+Order: opening, what it replaced, one section only that project has, what we decided and why, screens, what we did. The own section is `Journey` (Fieldio), `Rooms` (PropertyOS), `PaperToApp` (WFH) or `DamageMap` (AeroGlow). A new project needs one of its own, and every decision must be true of the product.
+
+A desktop screenshot also needs a close-up `crop` for phones, 780px wide, showing text at a readable size.
 
 ## Rules
 
@@ -32,4 +44,4 @@ Mona Sans only. Headings are wide (118%) and heavy (800). Big list rows are ligh
 
 ## Where content lives
 
-`data/business.ts` for contact facts, `data/pricing.ts` for prices (repeat changes in `public/llms.txt`), `data/work.ts` for projects and websites.
+`data/business.ts` for contact facts and the founder photo (`founderPhoto`; hidden while empty), `data/pricing.ts` for prices (repeat changes in `public/llms.txt`), `data/work.ts` for projects and websites.

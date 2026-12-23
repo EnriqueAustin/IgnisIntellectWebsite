@@ -13,7 +13,7 @@ export default function Shell({ theme, children, close = true }: { theme: ThemeN
             <footer data-theme="ember" className="px-(--pad) pb-9">
                 {close && (
                     <div className="py-(--gap)">
-                        <h2 className="max-w-[10em] !text-[clamp(2.75rem,7.4vw,6rem)]">What&apos;s eating your time?</h2>
+                        <h2 className="max-w-[10em] !text-(length:--t-2xl)">What&apos;s eating your time?</h2>
                         <p className="lede mt-7 mb-8">Tell us how the work gets done now. We&apos;ll tell you what we&apos;d build, and what it would cost.</p>
                         <div className="actions">
                             <Link className="btn" href="/contact">Start a project</Link>
@@ -21,7 +21,7 @@ export default function Shell({ theme, children, close = true }: { theme: ThemeN
                         </div>
                     </div>
                 )}
-                <div className="grid gap-x-8 gap-y-2 font-medium sm:grid-cols-[1fr_auto_auto] sm:items-end">
+                <div className="grid grid-cols-1 gap-x-8 gap-y-2 font-medium md:grid-cols-[1fr_auto_auto] md:items-end">
                     <p>
                         <strong className="block">{business.name}</strong>
                         {business.tagline}. {business.place}.

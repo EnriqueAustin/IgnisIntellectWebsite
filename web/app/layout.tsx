@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <html lang="en-ZA" className={mona.variable}>
             <body>
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-                <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-3 focus:font-bold">Skip to content</a>
+                <a href="#main" className="fixed top-4 left-4 z-50 -translate-y-24 bg-white px-4 py-3 font-bold focus:translate-y-0">Skip to content</a>
                 {children}
             </body>
         </html>

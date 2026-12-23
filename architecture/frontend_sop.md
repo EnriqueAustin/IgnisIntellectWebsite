@@ -3,7 +3,7 @@
 The look and its rules are in `web/DESIGN_SYSTEM.md`. This file covers how the code is laid out.
 
 - `web/app/`: one folder per page. Case pages come from `app/work/[slug]` and `data/work.ts`.
-- `web/components/`: `Shell` (header and footer), `Burn` (home page effect), `Geyser`, `Brief` (contact form), `Pic`.
+- `web/components/`: `Shell` (header and footer), `Header`, `Mark` (logo), `Burn` (home page effect), `Geyser`, `Brief` (contact form), `Pic` (images, with phone crops). `Journey`, `Rooms`, `PaperToApp` and `DamageMap` each belong to one project page.
 - `web/data/`: all facts, prices and projects. Pages read from here.
 - `web/public/work/`: screenshots as webp.
 

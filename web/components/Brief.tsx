@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { business, whatsappUrl } from "@/data/business";
 
@@ -91,7 +92,13 @@ export default function Brief() {
                     </label>
                 ))}
             </fieldset>
-            <div className="grid gap-5">
+            <div className="grid grid-cols-1 gap-5">
+                {business.founderPhoto && (
+                    <p className="flex items-center gap-4 font-semibold">
+                        <Image src={business.founderPhoto} width={1000} height={1250} alt="" className="size-16 rounded-lg object-cover object-top" />
+                        Your message goes straight to Enrique.
+                    </p>
+                )}
                 <div>
                     <label htmlFor="message" className="mb-2.5 block font-bold">Your message</label>
                     <textarea id="message" className="field" rows={5} required value={message} onChange={(e) => setTyped(e.target.value)} />

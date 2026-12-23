@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import Shell from "@/components/Shell";
+import { business } from "@/data/business";
 
 export const metadata: Metadata = {
     title: "Studio: who you'll be working with",
@@ -24,29 +25,31 @@ const BELIEFS = [
 export default function About() {
     return (
         <Shell theme="char">
-            <section data-theme="char" className="px-(--pad) pt-[clamp(130px,15vw,210px)] pb-(--gap)">
+            <section data-theme="char" className="px-(--pad) pt-(--top) pb-(--gap)">
                 <h1 className="max-w-[12em]">You deal with the person who writes the code.</h1>
-                <div className="split mt-[clamp(48px,6vw,88px)] !items-start">
-                    <p className="text-[clamp(1.375rem,2.3vw,2.125rem)] leading-[1.3] font-medium tracking-[-0.015em]">
-                        I&apos;m Enrique Austin. Ignis Intellect is my software development and design studio. I design the screens, write the code and look after the systems once they&apos;re live.
-                    </p>
-                    <p className="soft">
-                        We&apos;re based in the Western Cape, between the West Coast and Cape Town, and we work with clients anywhere in the world. Around here we can come and see how you work. Everywhere else, a video call does the job.
-                    </p>
+                <div className={business.founderPhoto ? "split-top mt-(--s-5)" : "mt-(--s-5)"}>
+                    {business.founderPhoto && <Image src={business.founderPhoto} width={1000} height={1250} alt="Enrique Austin" className="h-auto w-full rounded-lg" />}
+                    <div>
+                        <p className="statement">
+                            I&apos;m Enrique Austin. Ignis Intellect is my software development and design studio. I design the screens, write the code and look after the systems once they&apos;re live.
+                        </p>
+                        <p className="soft mt-8">
+                            We&apos;re based in the Western Cape, between the West Coast and Cape Town, and we work with clients anywhere in the world. Around here we can come and see how you work. Everywhere else, a video call does the job.
+                        </p>
+                    </div>
                 </div>
             </section>
             <section className="sec" data-theme="ash">
                 <h2>Where the experience comes from</h2>
-                <dl className="lines mt-[clamp(28px,3vw,48px)]">
-                    {BEFORE.map(([t, d]) => <div key={t}><dt className="!text-[clamp(1.625rem,3.2vw,2.875rem)]">{t}</dt><dd>{d}</dd></div>)}
+                <dl className="lines mt-(--s-3)">
+                    {BEFORE.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
                 </dl>
             </section>
-            <section className="sec" data-theme="white">
+            <section className="sec split-top" data-theme="white">
                 <h2>How we like to work</h2>
-                <ul className="mt-[clamp(36px,4vw,64px)] grid gap-x-(--col) gap-y-11 md:grid-cols-2">
-                    {BELIEFS.map(([t, d]) => <li key={t}><h3 className="!text-2xl">{t}</h3><p className="mt-2 max-w-[34em]">{d}</p></li>)}
+                <ul className="grid gap-(--s-3)">
+                    {BELIEFS.map(([t, d]) => <li key={t}><h3>{t}</h3><p className="mt-2 max-w-[34em]">{d}</p></li>)}
                 </ul>
-                <Link className="link mt-10" href="/services">What we build</Link>
             </section>
         </Shell>
     );

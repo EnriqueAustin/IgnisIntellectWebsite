@@ -18,28 +18,28 @@ const QUESTIONS = [
 export default function Pricing() {
     return (
         <Shell theme="white">
-            <section data-theme="white" className="px-(--pad) pt-[clamp(130px,15vw,210px)] pb-(--gap)">
+            <section data-theme="white" className="px-(--pad) pt-(--top) pb-(--gap)">
                 <h1>Pricing</h1>
                 <p className="lede mt-7">Starting prices, so you know where you stand before you call. Your own quote is fixed once we&apos;ve agreed what you need.</p>
-                <ul className="mt-[clamp(48px,6vw,88px)]">
+                <ul className="mt-(--s-4)">
                     {prices.map((p) => (
-                        <li key={p.name} className="grid gap-x-(--col) gap-y-3 py-[clamp(24px,2.6vw,38px)] md:grid-cols-[1.15fr_.85fr] md:items-baseline">
+                        <li key={p.name} className="grid gap-x-(--col) gap-y-3 py-(--s-3) md:grid-cols-[1.15fr_.85fr] md:items-end">
                             <div>
-                                <h2 className="!text-[clamp(1.5rem,2.4vw,2.125rem)]">{p.name}</h2>
+                                <h2 className="!text-(length:--t-lg)">{p.name}</h2>
                                 <p className="price mt-2.5">From {rand(p.from)}</p>
                             </div>
                             <p className="max-w-[34em]">{p.what} <strong className="mt-1.5 block">{p.time}</strong></p>
                         </li>
                     ))}
                 </ul>
-                <p className="mt-8">All prices are in South African rand, excluding VAT where it applies.</p>
+                <p className="soft mt-8">All prices are in South African rand, excluding VAT where it applies.</p>
             </section>
             <section className="sec" data-theme="ash">
                 <h2>Before you ask</h2>
-                <dl className="mt-[clamp(36px,4vw,64px)] grid gap-x-(--col) gap-y-11 md:grid-cols-2">
+                <dl className="mt-(--s-4) grid gap-x-(--col) gap-y-11 md:grid-cols-2">
                     {QUESTIONS.map(([q, a]) => (
                         <div key={q}>
-                            <dt className="text-xl leading-tight font-bold">{q}</dt>
+                            <dt className="text-lg-step font-bold">{q}</dt>
                             <dd className="mt-2.5 max-w-[36em]">{a}</dd>
                         </div>
                     ))}

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 
 const REST = 52;
+const GLOW_MS = 6000;
 
 const VERTEX = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
 
@@ -85,7 +86,7 @@ export default function Burn() {
 
             const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
             const began = performance.now();
-            let value = still ? REST : 0, auto = !still, visible = true;
+            let value = still ? REST : 0, auto = !still, visible = true, restAt = began + GLOW_MS;
 
             const draw = (now: number) => {
                 gl.uniform1f(uT, value / 100);
@@ -100,11 +101,18 @@ export default function Burn() {
                     if (k === 1) auto = false;
                 }
                 draw(now);
-                frame = visible && !still ? requestAnimationFrame(loop) : 0;
+                // The embers stop once nothing has moved for a while, to save battery.
+                frame = visible && !still && now < restAt ? requestAnimationFrame(loop) : 0;
+            };
+
+            const wake = () => {
+                restAt = performance.now() + GLOW_MS;
+                if (still) draw(performance.now());
+                else if (!frame) frame = requestAnimationFrame(loop);
             };
 
             slider.value = String(value);
-            slider.addEventListener("input", () => { auto = false; value = Number(slider.value); draw(performance.now()); }, { signal });
+            slider.addEventListener("input", () => { auto = false; value = Number(slider.value); wake(); }, { signal });
 
             const resize = new ResizeObserver(() => {
                 const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -116,7 +124,7 @@ export default function Burn() {
             resize.observe(box);
             const seen = new IntersectionObserver(([entry]) => {
                 visible = entry.isIntersecting;
-                if (visible && !frame && !still) frame = requestAnimationFrame(loop);
+                if (visible) wake();
             });
             seen.observe(box);
             observers.push(resize, seen);

@@ -17,6 +17,8 @@ export const business = {
     whatsappNumber: "27738595637",
     hours: "Monday to Friday, 08:30 to 17:30 (SAST)",
     place: "West Coast and Cape Town, South Africa",
+    /** Path to a photo in public/, about 1000 by 1250. The Studio and Contact pages show it once it's set. */
+    founderPhoto: "",
     instagram: "https://www.instagram.com/ignisintellect/",
 } as const;
 

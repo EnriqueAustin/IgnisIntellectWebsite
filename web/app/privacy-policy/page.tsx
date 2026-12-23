@@ -22,7 +22,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function PrivacyPolicy() {
     return (
         <Shell theme="white" close={false}>
-            <article data-theme="white" className="px-(--pad) pt-[clamp(130px,15vw,210px)] pb-(--gap)">
+            <article data-theme="white" className="px-(--pad) pt-(--top) pb-(--gap)">
                 <h1>Privacy policy</h1>
                 <div className="prose mt-10">
                         <p>Last updated: {LAST_UPDATED}</p>
