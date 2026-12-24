@@ -1,26 +1,34 @@
 # Ignis Intellect
 
-> Ignis Intellect is a small web development and AI automation studio based in Vredenburg (West Coast) and Paarl (Cape Winelands), Western Cape, South Africa. We build fast websites and WhatsApp/website AI assistants for South African hospitality, trade and service businesses, and work remotely with clients across South Africa and internationally (UK/EU time-zone overlap).
+> Ignis Intellect is a software development and design studio in the Western Cape, South Africa. It designs and builds custom business systems, phone and web apps, and websites. It works in person around Cape Town and the West Coast, and remotely with clients anywhere.
 
-- Contact: ignisintellect@gmail.com · +27 73 859 5637 (phone & WhatsApp)
-- Hours: Monday–Friday, 08:30–17:30 SAST
-- Areas served: Vredenburg, Saldanha, Langebaan, Paarl, Stellenbosch, Cape Town, Western Cape, South Africa, and remote clients worldwide
-- All prices in South African Rand (ZAR), excluding VAT where applicable. Every project gets a fixed quote.
+- Contact: ignisintellect@gmail.com, +27 73 859 5637 (phone and WhatsApp)
+- Hours: Monday to Friday, 08:30 to 17:30 SAST
+- Run by Enrique Austin, who designs and builds the work
+- Prices are starting prices in South African rand, excluding VAT where it applies. Every project gets a fixed quote.
 
 ## Services and starting prices
 
-- [Web Development](https://ignisintellect.com/services/web-development): Business Website plan R800/month + R2,500 setup (hosting, email, maintenance and updates included); once-off sites from R4,500; full business sites from R14,999; custom web apps from R39,999.
-- [AI Automation & Solutions](https://ignisintellect.com/services/ai-automation): AI chatbots and agents, WhatsApp Business automation, workflow automation, CRM integration. From R5,999 once-off.
-- [Audits & Assessments](https://ignisintellect.com/services/audits-assessments): AI Search Visibility audits (ChatGPT, Gemini, Perplexity, Google AI Overviews), SEO and performance audits, AI readiness assessments. From R3,499.
-- [Design & Creative](https://ignisintellect.com/services/design-creative): UI/UX design, brand identity, prototyping. From R3,999.
-- [Consulting & Education](https://ignisintellect.com/services/consulting-education): AI strategy, team workshops, adoption consulting. From R4,999.
-- [Support & Maintenance](https://ignisintellect.com/services/support-maintenance): Updates, backups, monitoring and content changes. From R1,499/month, no lock-in contracts.
+- Website: from R13,000, 2 to 4 weeks
+- Website with bookings, a shop or a quote calculator: from R22,000, 3 to 6 weeks
+- First version of a custom system or app: from R80,000, 6 to 12 weeks
+- Full business system: from R250,000, planned in stages
+- Website care: from R600 a month
+- Automation and AI: quoted per job
+
+## Work
+
+- [Fieldio](https://ignisintellect.com/work/fieldio): our product, job management for South African trades
+- [PropertyOS](https://ignisintellect.com/work/propertyos): our product, front desk software for guest houses and lodges
+- [WFH Plumbing](https://ignisintellect.com/work/wfh-plumbing): inspection, job card, stock and vehicle apps, plus a WordPress website, for the founder's family business
+- [AeroGlow](https://ignisintellect.com/work/aeroglow): vehicle check-in app and website for the founder's own car detailing business
 
 ## Pages
 
 - [Home](https://ignisintellect.com/)
-- [About](https://ignisintellect.com/about)
-- [Services overview](https://ignisintellect.com/services)
-- [Portfolio](https://ignisintellect.com/portfolio): client work, our own products, and clearly labelled concept builds
+- [Work](https://ignisintellect.com/work)
+- [Services](https://ignisintellect.com/services)
+- [Pricing](https://ignisintellect.com/pricing)
+- [Studio](https://ignisintellect.com/about)
 - [Contact](https://ignisintellect.com/contact)
-- [Privacy Policy](https://ignisintellect.com/privacy-policy)
+- [Privacy policy](https://ignisintellect.com/privacy-policy)

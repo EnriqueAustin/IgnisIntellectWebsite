@@ -1,153 +1,109 @@
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import Link from "next/link";
 import type { Metadata } from "next";
-import { servicesData } from "@/data/servicesData";
-import BackgroundVideo from "@/components/ui/BackgroundVideo";
-import ServiceVisual from "@/components/ui/ServiceVisual";
-import { business, bookingHref, SITE_URL } from "@/data/business";
+import Link from "next/link";
+import Geyser from "@/components/Geyser";
+import Pic from "@/components/Pic";
+import Shell, { type ThemeName } from "@/components/Shell";
+import { prices, rand } from "@/data/pricing";
+import { extras, projects, sites, type Img } from "@/data/work";
 
 export const metadata: Metadata = {
-    title: "Services & Pricing | Websites, AI Automation, Audits",
-    description:
-        "Websites from R800/month, WhatsApp AI assistants, AI search visibility audits, design, consulting and support plans, with clear rand pricing from Ignis Intellect in the Western Cape.",
-    alternates: { canonical: `${SITE_URL}/services` },
-    openGraph: {
-        title: "Services & Pricing | Ignis Intellect",
-        description:
-            "Websites, AI automation, design, audits, consulting and support, with clear rand pricing.",
-        url: `${SITE_URL}/services`,
-        type: "website",
-        images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Ignis Intellect Services" }],
-    },
+    title: "Services: custom software, apps, websites and design",
+    description: "Custom business systems, phone and web apps, product design, websites and automation, designed and built by one studio in the Western Cape.",
+    alternates: { canonical: "/services" },
 };
+
+const [fieldio] = projects;
+
+const SERVICES: { id: string; name: string; theme: ThemeName; text: string; gets: string[]; img?: Img; from: number; extra?: string }[] = [
+    {
+        id: "systems",
+        name: "Business systems",
+        theme: "white",
+        text: "For work that has outgrown notebooks, spreadsheets and WhatsApp groups. We sit down with how it's done now, then build one place for it.",
+        gets: ["Job cards, inspections and checklists", "Stock, vehicles and equipment", "Quotes, invoices and payments", "Sign-in, user roles and reports"],
+        img: fieldio.screens[0].images[0],
+        from: prices[2].from,
+    },
+    {
+        id: "apps",
+        name: "Apps and products",
+        theme: "ash",
+        text: "For your team in the field, your customers, or a product you want to sell. We design and build our own products too, so we think like owners.",
+        gets: ["Product design and prototypes", "Phone apps that work without signal", "Web apps and customer portals", "Hosting, updates and support"],
+        img: extras.form,
+        from: prices[2].from,
+    },
+    {
+        id: "websites",
+        name: "Websites",
+        theme: "white",
+        text: "A site that says what you do in the first few seconds and makes it easy to get in touch. Custom-built, or WordPress if you want to edit it yourself.",
+        gets: ["Design made for your business", "Built for phones first", "Search basics and Google Business setup", "Bookings, shops and quote calculators"],
+        img: sites[1].image,
+        from: prices[0].from,
+        extra: `, or ${rand(prices[1].from)} with bookings, a shop or a calculator`,
+    },
+    {
+        id: "automation",
+        name: "Automation and AI",
+        theme: "ash",
+        text: "Usually part of a bigger system, sometimes a small job on its own. If a plain rule does the job better than AI, we use the plain rule, like this geyser check.",
+        gets: ["Reminders and follow-ups", "Drafting documents and replies", "Sorting and answering enquiries", "Connecting the tools you already use"],
+        from: 0,
+    },
+];
+
+const STEPS = [
+    ["Show us how you do it now", "The notebook, the spreadsheet, the WhatsApp group. The messy version is the useful one."],
+    ["Get a fixed quote", "What we'll build, what it costs and when it's done, before any work starts."],
+    ["Use it while we build it", "You get working screens early, so changes happen while they're still cheap."],
+    ["We keep it running", "Hosting, updates and fixes, or a clean handover if you'd rather run it yourself."],
+];
 
 export default function Services() {
     return (
-        <div className="flex flex-col min-h-screen">
-            <Navbar />
-            <main id="main" className="flex-grow">
-                {/* Hero */}
-                <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden px-4 pt-32 pb-16">
-                    <BackgroundVideo
-                        src="/videos/background-videos/Mesh.mp4"
-                        poster="/videos/posters/Mesh"
-                        autoPlay
-                    />
-                    <div className="absolute inset-0 bg-primary/80 z-[1]" />
-                    <div className="relative z-10 max-w-4xl text-center">
-                        <p className="text-accent-orange text-xs font-bold uppercase tracking-widest mb-6">Services &amp; Pricing</p>
-                        <h1 className="text-white text-4xl md:text-6xl font-black leading-tight tracking-tight mb-6">
-                            Web &amp; AI services with <span className="text-accent-orange">clear rand pricing</span>
-                        </h1>
-                        <p className="text-slate-200 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-                            Every service has published starting prices and every project gets a fixed quote.
-                            No retainer you didn&apos;t ask for, no surprises.
-                        </p>
-                        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <Link
-                                href={bookingHref}
-                                className="w-full sm:w-auto px-8 py-4 orange-gradient text-white font-bold rounded-lg transition-all hover:scale-105 glow-orange text-center"
-                            >
-                                Book a Free Call
-                            </Link>
-                            <Link
-                                href="/portfolio"
-                                className="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/20 text-white font-bold rounded-lg hover:bg-white/10 transition-all text-center"
-                            >
-                                See Our Work
-                            </Link>
+        <Shell theme="ember">
+            <section data-theme="ember" className="px-(--pad) pt-(--top) pb-(--s-5)">
+                <h1 className="max-w-[11em]">Software built around how you work.</h1>
+                <p className="lede mt-8">We handle the design, the code and the running of it. You bring the problem.</p>
+            </section>
+
+            {SERVICES.map((s) => {
+                const tall = s.img && s.img.h > s.img.w;
+                return (
+                    <section key={s.id} id={s.id} data-theme={s.theme} className="sec">
+                        <div className="grid grid-cols-1 gap-x-(--col) gap-y-12 md:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] md:items-center">
+                            <div>
+                                <h2>{s.name}</h2>
+                                <p className="lede mt-6">{s.text}</p>
+                                <ul className="mt-7 grid gap-2 font-semibold">{s.gets.map((g) => <li key={g}>{g}</li>)}</ul>
+                                <p className="mt-7">{s.from ? <>From {rand(s.from)}{s.extra}. <Link className="underline underline-offset-4" href="/pricing">See pricing</Link></> : "Quoted per job."}</p>
+                            </div>
+                            {s.img ? (
+                                <div>
+                                    <Pic img={s.img} className={tall ? "phone mx-auto max-w-[300px]" : "shot"} />
+                                    {s.id !== "websites" && <p className={`sample ${tall ? "text-center" : ""}`}>Shown with sample data.</p>}
+                                </div>
+                            ) : <Geyser />}
                         </div>
-                    </div>
-                </section>
+                    </section>
+                );
+            })}
 
-                {/* Services breakdown */}
-                <section className="py-24 px-6 md:px-10">
-                    <div className="max-w-7xl mx-auto space-y-28">
-                        {servicesData.map((service, index) => {
-                            const reversed = index % 2 === 1;
-                            const from = service.pricing.find((t) => t.featured) ?? service.pricing[0];
-
-                            return (
-                                <article key={service.slug} className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-                                    <div className={reversed ? "md:order-2" : "md:order-1"}>
-                                        <p className="flex items-center gap-3 text-accent-orange mb-4 text-sm font-bold tracking-[0.2em] uppercase">
-                                            <span className="material-symbols-outlined text-3xl" aria-hidden="true">{service.icon}</span>
-                                            {service.label}
-                                        </p>
-                                        <h2 className="text-white text-3xl md:text-4xl font-extrabold mb-6">{service.title}</h2>
-                                        <p className="text-slate-200 text-lg mb-8 leading-relaxed">{service.shortDescription}</p>
-
-                                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                                            {service.features.map((feat) => (
-                                                <li key={feat} className="flex items-center gap-2 text-white font-medium">
-                                                    <span className="material-symbols-outlined text-accent-orange" aria-hidden="true">check_circle</span>
-                                                    {feat}
-                                                </li>
-                                            ))}
-                                        </ul>
-
-                                        <div className="flex flex-wrap items-center gap-6">
-                                            <Link
-                                                href={`/services/${service.slug}`}
-                                                className="inline-flex items-center gap-2 px-6 py-3 orange-gradient text-white font-bold rounded-lg transition-all hover:scale-105 glow-orange"
-                                            >
-                                                Details &amp; Pricing
-                                                <span className="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
-                                            </Link>
-                                            <p className="text-slate-300 text-sm">
-                                                From <span className="text-white font-bold">{from.price}{from.period ?? ""}</span>
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div className={reversed ? "md:order-1" : "md:order-2"}>
-                                        <ServiceVisual service={service} />
-                                    </div>
-                                </article>
-                            );
-                        })}
-                    </div>
-                </section>
-
-                {/* Pricing teaser */}
-                <section className="py-12 px-6 md:px-10 bg-primary/40 border-y border-white/5">
-                    <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-                        <div className="text-center md:text-left">
-                            <p className="text-accent-orange text-lg font-bold">Transparent Pricing</p>
-                            <h2 className="text-white text-2xl font-bold">
-                                Websites from R800/month. Every project gets a fixed quote.
-                            </h2>
-                            <p className="text-slate-300 text-sm mt-2">{business.pricingNote}</p>
-                        </div>
-                        <Link
-                            href="/contact"
-                            className="bg-white/10 hover:bg-white/20 text-white px-10 py-4 rounded-lg font-bold transition-all border border-white/20 whitespace-nowrap"
-                        >
-                            Get a Quote
-                        </Link>
-                    </div>
-                </section>
-
-                {/* CTA */}
-                <section className="py-24 px-6 md:px-10 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent-orange/20 z-0" />
-                    <div className="relative z-10 max-w-4xl mx-auto text-center">
-                        <h2 className="text-white text-4xl md:text-5xl font-black mb-6">Not sure what you need?</h2>
-                        <p className="text-slate-200 text-lg mb-10 max-w-2xl mx-auto">
-                            Book a free 30-minute call. We&apos;ll look at your business and tell you honestly which
-                            option, if any, is worth doing first.
-                        </p>
-                        <Link
-                            href={bookingHref}
-                            className="inline-block px-10 py-5 orange-gradient text-white font-black text-xl rounded-xl transition-all hover:scale-105 glow-orange shadow-2xl"
-                        >
-                            Book a Free Call
-                        </Link>
-                    </div>
-                </section>
-            </main>
-            <Footer />
-        </div>
+            <section className="sec" data-theme="char">
+                <h2>How a project goes</h2>
+                <ol className="mt-(--s-4) grid gap-x-(--col) gap-y-11 md:grid-cols-2">
+                    {STEPS.map(([title, text], i) => (
+                        <li key={title} className="grid grid-cols-[2.2em_1fr]">
+                            <span className="text-lg-step font-extrabold text-ember" aria-hidden="true">{i + 1}</span>
+                            <div>
+                                <h3>{title}</h3>
+                                <p className="soft mt-2">{text}</p>
+                            </div>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+        </Shell>
     );
 }
