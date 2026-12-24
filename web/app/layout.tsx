@@ -3,10 +3,11 @@ import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 import { business, SITE_URL } from "@/data/business";
 import { prices } from "@/data/pricing";
+import JsonLd from "@/components/JsonLd";
 
 const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona" });
 
-const title = "Ignis Intellect | Software development and design studio, Cape Town and West Coast";
+const title = "Ignis Intellect | Software and design studio, Cape Town";
 const description =
     "A software development and design studio in the Western Cape. We design and build custom systems, apps and websites for businesses in South Africa and abroad.";
 
@@ -26,9 +27,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#ff5a1f" };
 
-const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
+const graph = [
         {
             "@type": "ProfessionalService",
             "@id": `${SITE_URL}/#organization`,
@@ -49,14 +48,13 @@ const jsonLd = {
             openingHours: "Mo-Fr 08:30-17:30",
         },
         { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: business.name, publisher: { "@id": `${SITE_URL}/#organization` }, inLanguage: "en-ZA" },
-    ],
-};
+];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="en-ZA" className={mona.variable}>
             <body>
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+                <JsonLd graph={graph} />
                 <a href="#main" className="fixed top-4 left-4 z-50 -translate-y-24 bg-white px-4 py-3 font-bold focus:translate-y-0">Skip to content</a>
                 {children}
             </body>

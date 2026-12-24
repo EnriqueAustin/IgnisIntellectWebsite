@@ -16,16 +16,18 @@ const STEPS = [
 
 export default function Journey() {
     const [at, setAt] = useState(0);
+    const [used, setUsed] = useState(false);
     const list = useRef<HTMLOListElement>(null);
     const step = STEPS[at];
     const go = (i: number) => {
         setAt(i);
+        setUsed(true);
         // On phones the steps are a sideways strip, so bring the chosen one into it.
         const item = list.current?.children[i] as HTMLElement;
         list.current?.scrollTo({ left: item.offsetLeft - list.current.offsetLeft - 20 });
     };
     return (
-        <div className="journey">
+        <div className="journey" onPointerEnter={() => setUsed(true)} onFocus={() => setUsed(true)}>
             <ol ref={list}>
                 {STEPS.map((s, i) => (
                     <li key={s.name}>
@@ -37,7 +39,8 @@ export default function Journey() {
                 ))}
             </ol>
             <div className="journey-screen">
-                {STEPS.map((s, i) => (
+                {/* The later screens wait until someone reaches for the steps, so nobody downloads eight to see one. */}
+                {STEPS.slice(0, used ? undefined : 2).map((s, i) => (
                     <Image key={s.src} src={`/work/fieldio-${s.src}.webp`} width={700} height={1515} alt={i === at ? s.alt : ""} aria-hidden={i !== at} className="phone" data-on={i === at || undefined} />
                 ))}
             </div>

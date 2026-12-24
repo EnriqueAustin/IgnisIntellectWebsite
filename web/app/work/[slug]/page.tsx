@@ -3,13 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import DamageMap from "@/components/DamageMap";
 import Geyser from "@/components/Geyser";
+import JsonLd from "@/components/JsonLd";
 import Journey from "@/components/Journey";
 import PaperToApp from "@/components/PaperToApp";
 import Pic from "@/components/Pic";
+import Questions from "@/components/Questions";
 import Rooms from "@/components/Rooms";
 import Shell from "@/components/Shell";
-import { whatsappUrl } from "@/data/business";
+import { SITE_URL, whatsappUrl } from "@/data/business";
 import { projects, type Project } from "@/data/work";
+import { crumbs, ORG, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { slug } = await params;
     const p = projects.find((x) => x.slug === slug);
     if (!p) return {};
-    return { title: `${p.name}: ${p.line.replace(/\.$/, "")}`, description: p.intro, alternates: { canonical: `/work/${slug}` } };
+    return pageMeta({ ...p.seo, path: `/work/${slug}`, image: { url: `/og/${slug}.jpg`, alt: `${p.name}: ${p.line}` } });
 }
 
 export default async function Case({ params }: Props) {
@@ -32,6 +35,21 @@ export default async function Case({ params }: Props) {
 
     return (
         <Shell theme={p.theme}>
+            <JsonLd
+                graph={[
+                    crumbs({ name: "Work", path: "/work" }, { name: p.name, path: `/work/${slug}` }),
+                    ...(p.ask ? [{
+                        "@type": "SoftwareApplication",
+                        name: p.name,
+                        description: p.seo.description,
+                        url: `${SITE_URL}/work/${slug}`,
+                        image: SITE_URL + p.desk!.src,
+                        applicationCategory: "BusinessApplication",
+                        operatingSystem: "Web",
+                        publisher: ORG,
+                    }] : []),
+                ]}
+            />
             <Opening project={p} />
 
             <section className="sec" data-theme="ash">
@@ -39,6 +57,15 @@ export default async function Case({ params }: Props) {
             </section>
 
             <Feature project={p} />
+
+            {p.does && (
+                <section className="sec split-top" data-theme="ash">
+                    <h2>{p.does.title}</h2>
+                    <ul className="grid gap-(--s-3)">
+                        {p.does.items.map(([title, text]) => <li key={title}><h3>{title}</h3><p className="soft mt-2">{text}</p></li>)}
+                    </ul>
+                </section>
+            )}
 
             <section className="sec split-top" data-theme="white">
                 <h2>What we decided, and why</h2>
@@ -77,7 +104,9 @@ export default async function Case({ params }: Props) {
                 </section>
             ))}
 
-            <section className="sec split-top" data-theme={p.screens.length % 2 ? "white" : "ash"}>
+            {p.questions && <Questions items={p.questions} />}
+
+            <section className="sec split-top" data-theme={p.questions ? "white" : p.screens.length % 2 ? "white" : "ash"}>
                 <h2>What we did</h2>
                 <div>
                     <ul className="text-lg-step grid gap-1.5 font-medium">{p.did.map((d) => <li key={d}>{d}</li>)}</ul>

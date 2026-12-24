@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import Shell from "@/components/Shell";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
     title: "Studio: who you'll be working with",
     description: "Ignis Intellect is a software development and design studio in the Western Cape, run by Enrique Austin. West Coast and Cape Town, working with clients anywhere.",
-    alternates: { canonical: "/about" },
-};
+    path: "/about",
+});
 
 const BEFORE = [
     ["Systems for a working plumbing company", "The apps WFH Plumbing uses for inspections, job cards, stock and vehicle checks."],
@@ -32,6 +33,7 @@ export default function About() {
                     <p className="soft mt-8">
                         We&apos;re based in the Western Cape, between the West Coast and Cape Town, and we work with clients anywhere in the world. Around here we can come and see how you work. Everywhere else, a video call does the job.
                     </p>
+                    <Link className="link mt-2" href="/west-coast">Working with us on the West Coast</Link>
                 </div>
             </section>
             <section className="sec" data-theme="ash">

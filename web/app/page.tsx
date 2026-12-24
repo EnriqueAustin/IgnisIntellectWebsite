@@ -1,22 +1,21 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Burn from "@/components/Burn";
 import Geyser from "@/components/Geyser";
 import Pic from "@/components/Pic";
+import ServiceLinks from "@/components/ServiceLinks";
 import Shell from "@/components/Shell";
 import { prices, rand } from "@/data/pricing";
 import { extras, projects, sites, type Img } from "@/data/work";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata = pageMeta({
+    title: "Custom software and web design, Cape Town | Ignis Intellect",
+    fullTitle: true,
+    description: "Software development and design studio on the West Coast and in Cape Town. We design and build custom software, apps and websites. Fixed quotes, from R13,000.",
+    path: "/",
+});
 
 const [fieldio, propertyos, wfh, aeroglow] = projects;
-
-const SERVICES = [
-    { href: "/services#systems", name: "Business systems", text: "Job cards, inspections, stock, bookings and quotes in one place, instead of notebooks, spreadsheets and WhatsApp groups." },
-    { href: "/services#apps", name: "Apps and products", text: "Phone and web apps for your team or your customers, from first sketch to working product." },
-    { href: "/services#websites", name: "Websites", text: "Quick on a phone, clear about what you do, and easy to enquire from." },
-    { href: "/services#automation", name: "Automation and AI", text: "Follow-ups, document drafts, sorting enquiries. We add it where it takes work away." },
-];
 
 const WALL: { name: string; note: string; img: Img }[] = [
     { name: "AeroGlow", note: "Marking damage on a car", img: aeroglow.phone },
@@ -30,7 +29,7 @@ export default function Home() {
             <section className="hero" data-theme="ember">
                 <div>
                     <h1>We turn paperwork into software.</h1>
-                    <p className="lede">Ignis Intellect is a software development and design studio. We design and build the systems, apps and websites businesses run on.</p>
+                    <p className="lede">Ignis Intellect is a software development and design studio on the West Coast and in Cape Town. We build custom software, apps and websites for businesses here and abroad.</p>
                     <div className="actions">
                         <Link className="btn" href="/contact">Start a project</Link>
                         <Link className="link" href="/work">See the work</Link>
@@ -97,14 +96,7 @@ export default function Home() {
 
             <section className="sec" data-theme="white">
                 <h2>What we build</h2>
-                <dl className="lines mt-(--s-3)">
-                    {SERVICES.map((s) => (
-                        <div key={s.name}>
-                            <dt><Link className="big" href={s.href}>{s.name}</Link></dt>
-                            <dd>{s.text}</dd>
-                        </div>
-                    ))}
-                </dl>
+                <ServiceLinks />
             </section>
 
             <section className="sec">
