@@ -28,7 +28,9 @@ void main(){
   gl_FragColor=vec4(c*a,a);
 }`;
 
-function compile(gl: WebGLRenderingContext) {
+/** Asking for the result too early makes the browser stop and wait, so this polls where it can. */
+async function compile(gl: WebGLRenderingContext) {
+    const parallel = gl.getExtension("KHR_parallel_shader_compile");
     const program = gl.createProgram();
     for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
         const shader = gl.createShader(type);
@@ -39,6 +41,9 @@ function compile(gl: WebGLRenderingContext) {
     }
     gl.bindAttribLocation(program, 0, "p");
     gl.linkProgram(program);
+    while (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+        await new Promise((done) => setTimeout(done, 30));
+    }
     return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
 }
 
@@ -53,24 +58,28 @@ export default function Burn() {
         const abort = new AbortController();
         const { signal } = abort;
 
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let touched = false;
+        if (!still) slider.value = "0";
+
         const cutPaper = () => {
+            if (!touched) slider.value = String(REST);
             const cut = () => { paper.style.clipPath = `inset(0 0 ${slider.value}% 0)`; };
             slider.addEventListener("input", cut, { signal });
             cut();
         };
 
-        const gl = view.getContext("webgl", { alpha: true, premultipliedAlpha: true });
-        const program = gl && compile(gl);
-        if (!gl || !program) {
-            cutPaper();
-            return () => { abort.abort(); paper.style.clipPath = ""; };
-        }
-
         let frame = 0;
+        let begun = false;
         const observers: { disconnect(): void }[] = [];
+        const texture = new window.Image();
 
-        const start = () => {
+        const start = async () => {
             if (signal.aborted) return;
+            const gl = view.getContext("webgl", { alpha: true, premultipliedAlpha: true });
+            const program = gl && await compile(gl);
+            if (signal.aborted) return;
+            if (!gl || !program) return cutPaper();
             gl.useProgram(program);
             gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
             gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -84,16 +93,24 @@ export default function Burn() {
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
             const uT = gl.getUniformLocation(program, "t"), uTime = gl.getUniformLocation(program, "time");
 
-            const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
             const began = performance.now();
-            let value = still ? REST : 0, auto = !still, visible = true, restAt = began + GLOW_MS;
+            let value = touched ? Number(slider.value) : still ? REST : 0, auto = !still && !touched, visible = true, restAt = began + GLOW_MS;
 
             const draw = (now: number) => {
                 gl.uniform1f(uT, value / 100);
                 gl.uniform1f(uTime, still ? 0 : now / 1000);
                 gl.drawArrays(gl.TRIANGLES, 0, 3);
             };
+            let calm = still, last = 0, slow = 0;
             const loop = (now: number) => {
+                // A phone that can't keep up gets the finished picture instead of a stuttering one.
+                slow = last && now - last > 70 ? slow + 1 : 0;
+                if (slow > 3) {
+                    calm = true;
+                    if (auto) slider.value = String(value = REST);
+                    auto = false;
+                }
+                last = now;
                 if (auto) {
                     const k = Math.min(1, Math.max(0, (now - began - 700) / 3200));
                     value = REST * (1 - Math.pow(1 - k, 2.4));
@@ -102,20 +119,23 @@ export default function Burn() {
                 }
                 draw(now);
                 // The embers stop once nothing has moved for a while, to save battery.
-                frame = visible && !still && now < restAt ? requestAnimationFrame(loop) : 0;
+                frame = visible && !calm && now < restAt ? requestAnimationFrame(loop) : 0;
             };
 
             const wake = () => {
                 restAt = performance.now() + GLOW_MS;
-                if (still) draw(performance.now());
-                else if (!frame) frame = requestAnimationFrame(loop);
+                if (calm) draw(performance.now());
+                else if (!frame) {
+                    last = 0;
+                    frame = requestAnimationFrame(loop);
+                }
             };
 
             slider.value = String(value);
             slider.addEventListener("input", () => { auto = false; value = Number(slider.value); wake(); }, { signal });
 
             const resize = new ResizeObserver(() => {
-                const ratio = Math.min(devicePixelRatio || 1, 2);
+                const ratio = Math.min(devicePixelRatio || 1, 1.5);
                 view.width = Math.round(view.offsetWidth * ratio);
                 view.height = Math.round(view.offsetHeight * ratio);
                 gl.viewport(0, 0, view.width, view.height);
@@ -132,16 +152,25 @@ export default function Burn() {
             box.classList.add("lit");
         };
 
-        const texture = new window.Image();
-        texture.onload = start;
-        texture.onerror = cutPaper;
-        texture.src = "/work/paper.webp";
+        const begin = () => {
+            if (begun || signal.aborted) return;
+            begun = true;
+            texture.onload = start;
+            texture.onerror = cutPaper;
+            texture.src = "/work/paper.webp";
+        };
+        // Compiling the shader blocks the page for a moment, so it waits until the page is usable.
+        const settle = () => setTimeout(begin, 1200);
+        slider.addEventListener("input", () => { touched = true; begin(); }, { signal });
+        if (document.readyState === "complete") settle();
+        else addEventListener("load", settle, { once: true, signal });
 
         return () => {
             abort.abort();
             cancelAnimationFrame(frame);
             observers.forEach((o) => o.disconnect());
             box.classList.remove("lit");
+            paper.style.clipPath = "";
         };
     }, []);
 

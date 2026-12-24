@@ -36,6 +36,14 @@ Order: opening, what it replaced, one section only that project has, what we dec
 
 A desktop screenshot also needs a close-up `crop` for phones, 780px wide, showing text at a readable size.
 
+## Service pages and guides
+
+- Service pages: opening, why, proof only that service has (`PROOF` in `app/services/[slug]/page.tsx`), what you get, price, questions, other services.
+- Guides use `components/Guide.tsx` and say only what we've done or can back up. Add new ones to `guides` in `data/services.ts` so the footer and sitemap pick them up.
+- Every page builds its metadata with `pageMeta` in `lib/seo.ts`. Keep titles under 43 characters, because " | Ignis Intellect" is added, and descriptions under 160.
+- One West Coast page only. Don't copy it per town.
+- Project share images are in `public/og/`, 1200 by 630, named after the project's slug.
+
 ## Rules
 
 - Show real screens. Demo data and demo sites are labelled as such.
@@ -44,4 +52,4 @@ A desktop screenshot also needs a close-up `crop` for phones, 780px wide, showin
 
 ## Where content lives
 
-`data/business.ts` for contact facts, `data/pricing.ts` for prices (repeat changes in `public/llms.txt`), `data/work.ts` for projects and websites.
+`data/business.ts` for contact facts, `data/pricing.ts` for prices (repeat changes in `public/llms.txt`), `data/work.ts` for projects and websites, `data/services.ts` for services and the list of guides.

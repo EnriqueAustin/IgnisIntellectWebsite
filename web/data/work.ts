@@ -23,6 +23,9 @@ export type Project = {
     screens: { title: string; text: string; images: Img[] }[];
     did: string[];
     stack: string;
+    seo: { title: string; description: string };
+    does?: { title: string; items: [string, string][] };
+    questions?: [string, string][];
     ask?: { label: string; message: string };
     site?: { label: string; href: string };
 };
@@ -35,7 +38,11 @@ export const projects: Project[] = [
         theme: "fieldio",
         kind: "Our product",
         line: "Job management for South African trades.",
-        intro: "Fieldio runs the day for plumbers, electricians and other field teams: book the job, send the right person, get the CoC and the signature on site, then invoice.",
+        intro: "Fieldio runs the day for plumbers, electricians and other field teams: book the job, send the right person, fill in the CoC record and get the signature on site, then invoice.",
+        seo: {
+            title: "Fieldio: job card app for SA trades",
+            description: "Job card app for South African plumbers, electricians and field teams. Schedule jobs, fill in CoC records, get a signature on site and send a VAT invoice.",
+        },
         desk: desk("fieldio-dispatch", "Fieldio dispatch board with unscheduled jobs on the left and each technician's day on a timeline.", 1800, 1125, 796),
         phone: phone("fieldio-job", "Job card on a technician's phone with status, navigation and WhatsApp buttons."),
         before: "Between the phone call and the payment, a job goes from the office to a van, to a customer and back again. Every handover is a chance to lose something.",
@@ -57,6 +64,22 @@ export const projects: Project[] = [
                 images: [desk("fieldio-debtors", "Aged debtors screen listing outstanding invoices by age.", 1600, 1000, 609)],
             },
         ],
+        does: {
+            title: "One app, from job card to invoice",
+            items: [
+                ["Digital job cards", "Address, notes, checklist, photos, parts and signature on one job, on the technician's phone."],
+                ["Scheduling and dispatch", "Drag a job onto someone's day. It shows up in the week on their phone."],
+                ["CoC records", "Electrical records with the test results, and geyser records with a safety checklist. Both keep the photos, the declaration and the official certificate number."],
+                ["Quotes and VAT invoices", "Priced in rand from your own price book. Invoices go out by email with a pay link."],
+                ["What customers owe", "Unpaid invoices by age, statements, and exports in a format made for Sage."],
+            ],
+        },
+        questions: [
+            ["Who is Fieldio for?", "South African plumbers, electricians and other trades with people on the road and someone running the office."],
+            ["Does the job card app work without signal?", "Jobs that are already on the phone stay there. What the technician does without signal waits and goes through when the connection is back."],
+            ["Does Fieldio issue the official CoC?", "No. The registered person still issues the official certificate. Fieldio keeps the record behind it, with the certificate number, so you can find it later."],
+            ["Can technicians see our prices?", "No. They see parts and quantities. Prices and costs stay with the office."],
+        ],
         did: ["Product design", "Web app", "Technician phone app", "Customer portal", "API"],
         stack: "Next.js, Node and PostgreSQL",
         ask: { label: "Ask for a trial", message: "Hi, I'd like to try Fieldio." },
@@ -68,6 +91,10 @@ export const projects: Project[] = [
         kind: "Our product",
         line: "The front desk for guest houses and lodges.",
         intro: "Bookings, rooms, guests and payments in one place, designed for owners who run the front desk from a phone as often as from a computer.",
+        seo: {
+            title: "PropertyOS: guest house booking software",
+            description: "Booking software for guest houses and lodges. A calendar for every room, guests, payments and front desk in one place, designed for a phone first.",
+        },
         desk: desk("propertyos-dashboard", "PropertyOS dashboard with booking totals, revenue and recent bookings.", 1600, 1000, 696),
         phone: phone("propertyos-phone", "PropertyOS front desk on a phone, showing arrivals, guests in house and departures."),
         before: "A small guest house takes bookings from Booking.com, Airbnb, the phone and its own site, often with one person at the desk to keep them straight.",
@@ -95,6 +122,10 @@ export const projects: Project[] = [
         kind: "Systems and website",
         line: "A plumbing company moving off paper, one form at a time.",
         intro: "Home inspections came first, then job cards, bakkie stock and vehicle checks. The app is on four teams' phones, and the office gets a signed PDF.",
+        seo: {
+            title: "WFH Plumbing: job card and inspection app",
+            description: "How a plumbing company is replacing paper job cards and inspection forms with an app that works offline. In use on four teams' phones.",
+        },
         phone: phone("wfh-home", "WFH app home screen with buttons for inspections, job cards and bakkie stock."),
         before: "Job cards came back to the office on paper every evening. Each bakkie was unpacked and counted against a paper sheet, and anything that didn't add up had to be explained.",
         feature: { title: "Same questions. No pen.", text: "We kept the form people already knew. Answers became big buttons, so there's almost no typing, and the customer signs on the phone." },
@@ -116,6 +147,10 @@ export const projects: Project[] = [
         kind: "App and website",
         line: "A vehicle check-in that settles arguments before they start.",
         intro: "AeroGlow Detailing is our founder's own business, and it works on other people's cars. The app records the condition of each one before work starts, and the customer signs to it.",
+        seo: {
+            title: "AeroGlow: vehicle check-in app",
+            description: "A vehicle check-in app for a car detailing business: damage map, dated photos and a customer signature before work starts. Works without signal.",
+        },
         phone: phone("aeroglow-map", "AeroGlow damage map: a car seen from above with two numbered marks."),
         before: "“That scratch wasn't there before.” Every detailer needs an answer to that, and a few loose photos in a camera roll aren't one.",
         feature: { title: "Tap the car", text: "This is the damage map from the app." },

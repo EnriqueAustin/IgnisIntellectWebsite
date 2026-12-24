@@ -1,22 +1,25 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Geyser from "@/components/Geyser";
+import JsonLd from "@/components/JsonLd";
 import Pic from "@/components/Pic";
 import Shell, { type ThemeName } from "@/components/Shell";
 import { prices, rand } from "@/data/pricing";
 import { extras, projects, sites, type Img } from "@/data/work";
+import { crumbs, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Services: custom software, apps, websites and design",
-    description: "Custom business systems, phone and web apps, product design, websites and automation, designed and built by one studio in the Western Cape.",
-    alternates: { canonical: "/services" },
-};
+export const metadata = pageMeta({
+    title: "Software, app and website development",
+    description: "Custom software, app development, web design and automation for businesses in Cape Town, on the West Coast and abroad. Designed and built by one studio.",
+    path: "/services",
+});
 
 const [fieldio] = projects;
 
-const SERVICES: { id: string; name: string; theme: ThemeName; text: string; gets: string[]; img?: Img; from: number; extra?: string }[] = [
+const SERVICES: { id: string; href: string; more: string; name: string; theme: ThemeName; text: string; gets: string[]; img?: Img; from: number; extra?: string }[] = [
     {
         id: "systems",
+        href: "/services/business-systems",
+        more: "More about custom business software",
         name: "Business systems",
         theme: "white",
         text: "For work that has outgrown notebooks, spreadsheets and WhatsApp groups. We sit down with how it's done now, then build one place for it.",
@@ -26,6 +29,8 @@ const SERVICES: { id: string; name: string; theme: ThemeName; text: string; gets
     },
     {
         id: "apps",
+        href: "/services/apps",
+        more: "More about app development",
         name: "Apps and products",
         theme: "ash",
         text: "For your team in the field, your customers, or a product you want to sell. We design and build our own products too, so we think like owners.",
@@ -35,6 +40,8 @@ const SERVICES: { id: string; name: string; theme: ThemeName; text: string; gets
     },
     {
         id: "websites",
+        href: "/services/websites",
+        more: "More about web design",
         name: "Websites",
         theme: "white",
         text: "A site that says what you do in the first few seconds and makes it easy to get in touch. Custom-built, or WordPress if you want to edit it yourself.",
@@ -45,6 +52,8 @@ const SERVICES: { id: string; name: string; theme: ThemeName; text: string; gets
     },
     {
         id: "automation",
+        href: "/services/automation",
+        more: "More about automation",
         name: "Automation and AI",
         theme: "ash",
         text: "Usually part of a bigger system, sometimes a small job on its own. If a plain rule does the job better than AI, we use the plain rule, like this geyser check.",
@@ -63,9 +72,10 @@ const STEPS = [
 export default function Services() {
     return (
         <Shell theme="ember">
+            <JsonLd graph={[crumbs({ name: "Services", path: "/services" })]} />
             <section data-theme="ember" className="px-(--pad) pt-(--top) pb-(--s-5)">
                 <h1 className="max-w-[11em]">Software built around how you work.</h1>
-                <p className="lede mt-8">We handle the design, the code and the running of it. You bring the problem.</p>
+                <p className="lede mt-8">Custom software, apps and websites, designed and built on the West Coast and in Cape Town for clients anywhere. You bring the problem. We handle the design, the code and the running of it.</p>
             </section>
 
             {SERVICES.map((s) => {
@@ -78,6 +88,7 @@ export default function Services() {
                                 <p className="lede mt-6">{s.text}</p>
                                 <ul className="mt-7 grid gap-2 font-semibold">{s.gets.map((g) => <li key={g}>{g}</li>)}</ul>
                                 <p className="mt-7">{s.from ? <>From {rand(s.from)}{s.extra}. <Link className="underline underline-offset-4" href="/pricing">See pricing</Link></> : "Quoted per job."}</p>
+                                <Link className="link mt-2" href={s.href}>{s.more}</Link>
                             </div>
                             {s.img ? (
                                 <div>

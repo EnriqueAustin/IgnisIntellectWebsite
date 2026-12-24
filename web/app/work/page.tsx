@@ -1,18 +1,20 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import Pic from "@/components/Pic";
 import Shell from "@/components/Shell";
 import { projects, sites } from "@/data/work";
+import { crumbs, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Work: products, business systems and websites",
+export const metadata = pageMeta({
+    title: "Our work: apps, systems and websites",
     description: "Fieldio, PropertyOS, the systems WFH Plumbing runs on, AeroGlow's vehicle check-in app, and websites we've designed and built.",
-    alternates: { canonical: "/work" },
-};
+    path: "/work",
+});
 
 export default function Work() {
     return (
         <Shell theme="ash">
+            <JsonLd graph={[crumbs({ name: "Work", path: "/work" })]} />
             <section className="px-(--pad) pt-(--top) pb-(--s-5)" data-theme="ash">
                 <h1>Work</h1>
                 <p className="lede mt-7">Two products of our own, systems for two businesses we know from the inside, and websites. Screens show demo companies and sample data.</p>

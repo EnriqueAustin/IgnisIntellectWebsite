@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Shell from "@/components/Shell";
 import { business, SITE_URL } from "@/data/business";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
     title: "Privacy Policy",
     description: "How Ignis Intellect collects, uses and protects your personal information under South Africa's POPIA.",
-    alternates: { canonical: `${SITE_URL}/privacy-policy` },
-};
+    path: "/privacy-policy",
+});
 
 const LAST_UPDATED = "23 December 2026";
 
