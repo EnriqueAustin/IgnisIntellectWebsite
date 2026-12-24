@@ -44,4 +44,4 @@ A desktop screenshot also needs a close-up `crop` for phones, 780px wide, showin
 
 ## Where content lives
 
-`data/business.ts` for contact facts and the founder photo (`founderPhoto`; hidden while empty), `data/pricing.ts` for prices (repeat changes in `public/llms.txt`), `data/work.ts` for projects and websites.
+`data/business.ts` for contact facts, `data/pricing.ts` for prices (repeat changes in `public/llms.txt`), `data/work.ts` for projects and websites.
